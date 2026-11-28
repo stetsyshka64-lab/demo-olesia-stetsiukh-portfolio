@@ -11,6 +11,8 @@ type SectionShellProps = {
   className?: string;
   /** Класи розміру заголовка. */
   titleClassName?: string;
+  /** Класи відстані зверху. */
+  spacingClassName?: string;
   /** Вміст під заголовком. */
   children?: ReactNode;
 };
@@ -26,6 +28,7 @@ export function SectionShell({
   as: Element = "section",
   className = "",
   titleClassName = "text-heading",
+  spacingClassName = "pt-section",
   children,
 }: SectionShellProps) {
   const titleId = `${id}-title`;
@@ -34,7 +37,7 @@ export function SectionShell({
     <Element
       id={id}
       aria-labelledby={titleId}
-      className={`relative px-4 pt-section md:px-8 ${className}`}
+      className={`relative px-4 md:px-8 ${spacingClassName} ${className}`}
     >
       <div className="lg:px-8">
         <div className="mx-auto w-full max-w-page">

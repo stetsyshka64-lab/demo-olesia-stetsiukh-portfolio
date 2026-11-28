@@ -21,6 +21,9 @@ export function Audience() {
       id="audience"
       title="Для кого я працюю"
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
+      // До 767 px під стікером героя вже є порожнє місце: разом із pt-4 виходить близько 64 px.
+      // scroll-mt тримає заголовок нижче закріпленої шапки після переходу на якір.
+      spacingClassName="scroll-mt-section pt-4 md:scroll-mt-0 md:pt-section"
     >
       {/* Над картками місце під іконки: 40 px на телефоні, 56 від sm, 64 від md, 80 від xl.
           Три картки в ряд уже від sm (640 px): рішення саме для цієї секції. */}
