@@ -61,6 +61,22 @@
   --text-display--letter-spacing: 0px;
   --text-display--font-weight: 800;
 
+  /* Блок «Для кого я працюю»: заголовок секції й назви карток */
+  --text-title: 36px; /* заголовок секції від 1024 px, назва картки від 1280 px */
+  --text-title--line-height: 48px;
+  --text-title--letter-spacing: 0px;
+  --text-title--font-weight: 700;
+
+  --text-title-tablet: 32px; /* заголовок секції від 768 px */
+  --text-title-tablet--line-height: 40px;
+  --text-title-tablet--letter-spacing: 0px;
+  --text-title-tablet--font-weight: 700;
+
+  --text-title-mobile: 24px; /* заголовок секції на телефоні, назва картки на телефоні й від 1024 px */
+  --text-title-mobile--line-height: 32px;
+  --text-title-mobile--letter-spacing: 0px;
+  --text-title-mobile--font-weight: 700;
+
   /* Менші екрани (макети 375, 768, 1024) */
   --text-display-tablet: 48px; /* заголовок героя від 768 px */
   --text-display-tablet--line-height: 48px;

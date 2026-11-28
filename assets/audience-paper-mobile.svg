@@ -1,0 +1,16 @@
+<svg width="343" height="268" viewBox="-24 -24 343 268" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="sheet"><path d="M16,0 L295,0 L295,172 Q277.72,202.72 247,220 L16,220 L11.0,210.0 L14,206 C28,207 28,191 14,192 L13.7,176.0 L14,172 C28,173 28,157 14,158 L12.9,142.0 L14,138 C28,139 28,123 14,124 L11.3,108.0 L14,104 C28,105 28,89 14,90 L16.2,74.0 L14,70 C28,71 28,55 14,56 L13.5,40.0 L14,36 C28,37 28,21 14,22 L16,0 Z"/></clipPath>
+<linearGradient id="curl" gradientUnits="userSpaceOnUse" x1="285.4" y1="210.4" x2="254.2" y2="179.2">
+<stop offset="0" stop-color="#e8cdd3"/><stop offset="0.45" stop-color="#faf8f8"/><stop offset="1" stop-color="#f9e2e6"/>
+</linearGradient>
+<filter id="shadow" x="-24" y="-24" width="343" height="268" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5c4a4d" flood-opacity="0.22"/></filter>
+<filter id="flap" x="-24" y="-24" width="343" height="268" filterUnits="userSpaceOnUse"><feDropShadow dx="-4" dy="-4" stdDeviation="5" flood-color="#5c4a4d" flood-opacity="0.38"/></filter>
+<filter id="lift" x="-24" y="-24" width="343" height="268" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<path d="M30,206 L243,214 L271,210.4 L271,224 Z" fill="#5c4a4d" fill-opacity="0.25" filter="url(#lift)"/>
+<path d="M16,0 L295,0 L295,172 Q277.72,202.72 247,220 L16,220 L11.0,210.0 L14,206 C28,207 28,191 14,192 L13.7,176.0 L14,172 C28,173 28,157 14,158 L12.9,142.0 L14,138 C28,139 28,123 14,124 L11.3,108.0 L14,104 C28,105 28,89 14,90 L16.2,74.0 L14,70 C28,71 28,55 14,56 L13.5,40.0 L14,36 C28,37 28,21 14,22 L16,0 Z" fill="#faf8f8" filter="url(#shadow)"/>
+<g clip-path="url(#sheet)" stroke="#e8cdd3"><line x1="0" y1="24" x2="295" y2="24"/><line x1="0" y1="48" x2="295" y2="48"/><line x1="0" y1="72" x2="295" y2="72"/><line x1="0" y1="96" x2="295" y2="96"/><line x1="0" y1="120" x2="295" y2="120"/><line x1="0" y1="144" x2="295" y2="144"/><line x1="0" y1="168" x2="295" y2="168"/><line x1="0" y1="192" x2="295" y2="192"/><line x1="0" y1="216" x2="295" y2="216"/><line x1="40" y1="0" x2="40" y2="220"/><line x1="64" y1="0" x2="64" y2="220"/><line x1="88" y1="0" x2="88" y2="220"/><line x1="112" y1="0" x2="112" y2="220"/><line x1="136" y1="0" x2="136" y2="220"/><line x1="160" y1="0" x2="160" y2="220"/><line x1="184" y1="0" x2="184" y2="220"/><line x1="208" y1="0" x2="208" y2="220"/><line x1="232" y1="0" x2="232" y2="220"/><line x1="256" y1="0" x2="256" y2="220"/><line x1="280" y1="0" x2="280" y2="220"/></g>
+<path d="M16,0 L295,0 L295,172 Q277.72,202.72 247,220 L16,220 L11.0,210.0 L14,206 C28,207 28,191 14,192 L13.7,176.0 L14,172 C28,173 28,157 14,158 L12.9,142.0 L14,138 C28,139 28,123 14,124 L11.3,108.0 L14,104 C28,105 28,89 14,90 L16.2,74.0 L14,70 C28,71 28,55 14,56 L13.5,40.0 L14,36 C28,37 28,21 14,22 L16,0 Z" stroke="#5c4a4d" stroke-opacity="0.14"/>
+<path d="M247,220 C249,199.84 251.8,186.4 256.6,181.6 C265.24,174.88 278.68,175 295,172 Q277.72,202.72 247,220 Z" fill="url(#curl)" stroke="#5c4a4d" stroke-opacity="0.18" filter="url(#flap)"/>
+</svg>

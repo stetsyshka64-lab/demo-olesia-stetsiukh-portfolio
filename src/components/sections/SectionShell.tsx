@@ -9,6 +9,8 @@ type SectionShellProps = {
   as?: "section" | "footer";
   /** Додаткові класи зовнішнього елемента. */
   className?: string;
+  /** Класи розміру заголовка. */
+  titleClassName?: string;
   /** Вміст під заголовком. */
   children?: ReactNode;
 };
@@ -23,6 +25,7 @@ export function SectionShell({
   title,
   as: Element = "section",
   className = "",
+  titleClassName = "text-heading",
   children,
 }: SectionShellProps) {
   const titleId = `${id}-title`;
@@ -35,7 +38,7 @@ export function SectionShell({
     >
       <div className="lg:px-8">
         <div className="mx-auto w-full max-w-page">
-          <h2 id={titleId} className="text-center text-heading md:text-left">
+          <h2 id={titleId} className={`text-center md:text-left ${titleClassName}`}>
             {title}
           </h2>
           {children}
