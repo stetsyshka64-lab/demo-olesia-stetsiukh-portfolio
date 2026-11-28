@@ -1,0 +1,46 @@
+import type { ReactNode } from "react";
+
+type SectionShellProps = {
+  /** Якір секції з docs/homepage.md. */
+  id: string;
+  /** Заголовок секції. */
+  title: string;
+  /** HTML-елемент обгортки. */
+  as?: "section" | "footer";
+  /** Додаткові класи зовнішнього елемента. */
+  className?: string;
+  /** Вміст під заголовком. */
+  children?: ReactNode;
+};
+
+/**
+ * Спільна обгортка секцій головної: бокові поля 16 px, від md 32 px, від lg 64 px (два по 32),
+ * ширина контенту max-w-page, відстань від попередньої секції pt-section.
+ * Відстань задана внутрішнім відступом, тому після переходу на якір заголовок стоїть нижче шапки.
+ */
+export function SectionShell({
+  id,
+  title,
+  as: Element = "section",
+  className = "",
+  children,
+}: SectionShellProps) {
+  const titleId = `${id}-title`;
+
+  return (
+    <Element
+      id={id}
+      aria-labelledby={titleId}
+      className={`relative px-4 pt-section md:px-8 ${className}`}
+    >
+      <div className="lg:px-8">
+        <div className="mx-auto w-full max-w-page">
+          <h2 id={titleId} className="text-center text-heading md:text-left">
+            {title}
+          </h2>
+          {children}
+        </div>
+      </div>
+    </Element>
+  );
+}

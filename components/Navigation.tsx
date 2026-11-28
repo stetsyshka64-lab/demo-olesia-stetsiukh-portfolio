@@ -16,16 +16,16 @@ export type NavigationItem = {
 export type NavigationProps = {
   /** Пункти меню. */
   items?: NavigationItem[];
-  /** Адреса активного пункту (поточної сторінки). Інші пункти звичайні. */
+  /** Адреса активного пункту. Інші пункти звичайні. */
   activeHref?: string;
   /** Текст кнопки меню на вузькому екрані. */
   menuLabel?: string;
 };
 
 const defaultItems: NavigationItem[] = [
-  { label: "Роботи", href: "/works" },
-  { label: "Про мене", href: "/about" },
-  { label: "Контакти", href: "/contacts" },
+  { label: "Роботи", href: "#cases" },
+  { label: "Про мене", href: "#about" },
+  { label: "Контакти", href: "#contacts" },
 ];
 
 const focusRing = "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
