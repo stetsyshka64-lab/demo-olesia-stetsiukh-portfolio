@@ -10,7 +10,7 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
 
 <ColorPalette>
   <ColorItem title="canvas" subtitle="фон сторінки" colors={["var(--color-canvas)"]} />
-  <ColorItem title="surface" subtitle="поверхня: круги, кнопка в шапці" colors={["var(--color-surface)"]} />
+  <ColorItem title="surface" subtitle="поверхня: кнопка в шапці, вимкнені primary, tinted і поле, hover картки" colors={["var(--color-surface)"]} />
   <ColorItem title="line" subtitle="рамки кнопок" colors={["var(--color-line)"]} />
   <ColorItem title="line-subtle" subtitle="розділювачі й межі карток (пропозиція)" colors={["var(--color-line-subtle)"]} />
   <ColorItem title="accent" subtitle="заливка основної кнопки" colors={["var(--color-accent)"]} />
@@ -31,7 +31,7 @@ Unbounded. Підключений у `app/fonts.ts` з латиницею й к�
   </div>
   <div>
     <div className="text-heading">Олеся Стецюх</div>
-    <div className="text-caption text-ink-muted">text-heading: 20 / 28, 600 (логотип, текст стікера)</div>
+    <div className="text-caption text-ink-muted">text-heading: 20 / 28, 600 (логотип від 768 px, назва картки роботи)</div>
   </div>
   <div>
     <div className="text-lead">Допоможу стартапам і малому бізнесу пройти шлях від ідеї до готових UI-екранів.</div>
@@ -76,7 +76,7 @@ Unbounded. Підключений у `app/fonts.ts` з латиницею й к�
   </div>
   <div className="flex flex-col gap-3">
     <div className="h-8 w-1/4 border border-line bg-surface rounded-card" />
-    <div className="text-caption">rounded-card (портрет, картки)</div>
+    <div className="text-caption">rounded-card (великі картки, поки не використовується)</div>
   </div>
 </div>
 
@@ -105,11 +105,11 @@ Unbounded. Підключений у `app/fonts.ts` з латиницею й к�
   <div className="flex flex-col gap-3"><div className="size-8 bg-accent" /><div className="text-caption">8 · 32 px</div></div>
 </div>
 
-Більші відступи з макета складаємо з цих кроків: 48 px = 2 × 24, 60 px = 2 × 32 (фактично 64 px), 96 px = 3 × 32.
+Більші відступи з макета складаємо з цих кроків: 48 px = 2 × 24, 64 px = 2 × 32 (так зроблені бокові поля від `lg`, у макеті 60 px), 96 px = 3 × 32.
 
 ## Ширини екранів
 
-Стандартні `md` (768 px), `lg` (1024 px), `xl` (1280 px), `2xl` (1536 px) і додаткові `compact` (`--breakpoint-compact`, 821 px), `roomy` (`--breakpoint-roomy`, 1380 px) та `wide` (`--breakpoint-wide`, 1440 px).
+Стандартні `sm` (640 px, окремого макета немає), `md` (768 px), `lg` (1024 px), `xl` (1280 px), `2xl` (1536 px) і додаткові `compact` (`--breakpoint-compact`, 821 px), `roomy` (`--breakpoint-roomy`, 1380 px) та `wide` (`--breakpoint-wide`, 1440 px).
 
 ## Ширина контенту
 

@@ -138,9 +138,9 @@ export default function Home() {
 
       {/* Шапка стоїть поза обгорткою героя, щоб лишатися вгорі на всій сторінці */}
       <StickyHeader>
-        {/* Бокові поля: 16 px на телефоні, 32 від md, 60 від lg */}
-        <div className="px-4 md:px-8 lg:mx-auto lg:w-113/128 lg:px-0 xl:w-59/65 wide:w-11/12 2xl:w-15/16">
-          <div className="flex items-center justify-between gap-4 pt-6 md:pt-8">
+        {/* Бокові поля: 16 px на телефоні, 32 від md, 64 від lg (два по 32) */}
+        <div className="px-4 md:px-8">
+          <div className="flex items-center justify-between gap-4 pt-6 md:pt-8 lg:px-8">
             <Link
               href="/"
               className={
@@ -165,124 +165,128 @@ export default function Home() {
         </div>
       </StickyHeader>
 
-      <div className="relative flex flex-col">
+      {/* Від lg бокові поля героя й стрічки складаються з вкладених відступів */}
+      <div className="relative flex flex-col lg:px-8">
         {/* Перший екран. Разом із нижнім полем шапки відступ зверху 24 px, від md 32 px */}
-        <section className="mx-auto w-full max-w-page px-4 pt-2 pb-8 md:px-8 md:pt-4 md:pb-0 lg:w-113/128 lg:px-0 xl:w-59/65 xl:pr-6 wide:w-11/12 2xl:w-5/6 2xl:pr-0">
-          <div className="flex flex-col md:flex-row md:items-start xl:items-center xl:justify-between xl:pt-3 xl:pr-6 wide:pr-8 2xl:pt-6 2xl:pr-0">
-            <div className="flex flex-col gap-8 md:w-29/60 md:shrink-0 lg:w-5/12 xl:w-1/2 wide:w-6/13 2xl:w-2/5">
-              <div className="relative flex flex-col items-center gap-4 text-center md:items-start md:gap-6 md:text-left xl:gap-8">
-                <p className="text-caption uppercase md:text-body">UI-дизайнерка · Figma</p>
-                <h1 className="text-display-mobile break-words md:text-display-tablet md:whitespace-nowrap xl:text-display">
-                  Від ідеї
-                  <br aria-hidden="true" />
-                  до екранів
-                  <br aria-hidden="true" />
-                  разом.
-                </h1>
-                <p className="text-lead-mobile w-full md:text-lead xl:w-9/10 wide:w-7/8 2xl:w-5/6">
-                  Допоможу стартапам і малому бізнесу пройти шлях від ідеї до готових UI-екранів у Figma —
-                  разом, крок за кроком.
-                </p>
-                {/* «?!» на телефоні стоїть біля заголовка */}
-                <Image
-                  src={questionExclamation}
-                  alt=""
-                  aria-hidden="true"
-                  sizes="30vw"
-                  className="absolute top-1/13 left-17/22 w-12/53 rotate-25 md:hidden"
-                />
-              </div>
-              {/* З 1280 px відступ 96 px: три кроки по 32 px */}
-              <div className="xl:pt-8">
-                <div className="xl:pt-8">
-                  <div className="flex flex-col gap-6 xl:flex-row xl:items-center">
-                    <Button href="#cases" icon="arrow" className="max-md:h-15">
-                      Переглянути роботи
-                    </Button>
-                    <Button href="#contacts" variant="secondary" icon="arrow" className="max-md:h-15">
-                      Написати мені
-                    </Button>
-                  </div>
-                </div>
-              </div>
-              {/* На телефоні соцмережі в ряд під кнопками; 48 px між іконками: gap 24 + по 12 px з боків */}
-              <SocialLinks
-                className="flex items-center justify-center gap-6 md:hidden"
-                itemClassName="px-3"
-              />
-            </div>
-
-            {/*
-              Портрет зі стікером і декором. До 1280 px позиції рахуються від внутрішнього блока
-              (його пропорції вміщують стікер), з 1280 px від зовнішнього.
-              Від 1024 до 1379 px весь блок зменшений на 10%, нижній край лишається на місці.
-            */}
-            <div className="sm:mx-auto sm:w-2/3 md:mx-0 md:w-auto md:flex-1 md:pt-6 lg:max-roomy:origin-bottom lg:max-roomy:scale-90 lg:pt-0 xl:relative xl:w-25/53 xl:flex-none xl:pt-8 xl:pb-4 wide:w-41/80 wide:pb-0 2xl:w-10/21">
-              <div className="pt-6 lg:pt-2 xl:pt-0">
-                <div className="relative aspect-343/298 md:aspect-364/445 lg:aspect-527/548 xl:static xl:aspect-auto xl:pt-2 wide:pt-6">
-                  <Image
-                    src={portraitCircle}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute top-1/6 left-7/45 hidden w-29/35 max-w-none xl:block wide:top-3/14 wide:left-7/24 wide:w-13/18 2xl:hidden"
-                  />
-                  <Image
-                    src={portraitCircleWide}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute top-2/21 left-2/7 hidden w-29/40 max-w-none 2xl:block"
-                  />
-                  <div className="relative ml-auto aspect-portrait w-4/7 overflow-hidden md:left-4/27 md:ml-0 md:w-7/9 lg:left-6/35 lg:w-31/42 xl:left-0 xl:w-19/21 wide:w-3/4 2xl:w-19/28">
-                    <Image
-                      src={portrait}
-                      alt="Портрет Олесі Стецюх з квітковим татуюванням"
-                      preload
-                      sizes="(min-width: 1280px) 560px, (min-width: 768px) 450px, 70vw"
-                      className="absolute -top-3/17 -left-2/25 w-8/7 max-w-none"
-                    />
-                  </div>
-                  <ul
-                    aria-label="Етапи роботи"
-                    className="absolute top-2/25 left-1/25 flex flex-col items-center text-micro uppercase md:hidden"
-                  >
-                    {processRows.map((row) => (
-                      <li key={row[0]} className="flex gap-2">
-                        <Bullet />
-                        {row.map((step) => (
-                          <span key={step} className="contents">
-                            <span>{step}</span>
-                            <Bullet />
-                          </span>
-                        ))}
-                      </li>
-                    ))}
-                  </ul>
-                  <Image
-                    src={sticker}
-                    alt="Нічого складного, лише робочі рішення!"
-                    sizes="(min-width: 1536px) 400px, (min-width: 768px) 320px, 65vw"
-                    className="absolute top-21/58 -left-1/26 w-34/55 max-w-none md:top-3/7 md:w-7/9 lg:top-23/43 lg:-left-1/30 lg:w-7/13 xl:top-23/35 xl:-left-5/27 xl:w-11/21 wide:top-31/50 wide:-left-3/17 wide:w-9/19 2xl:top-14/25 2xl:-left-11/39 2xl:w-17/31"
-                  />
-                  {/* На 768 «?!» у макеті немає */}
+        {/* З 2xl поля стоять поза max-w-page, щоб не звужувати контент на широких екранах */}
+        <div className="xl:pr-6 2xl:px-8">
+          <section className="mx-auto w-full max-w-page px-4 pt-2 pb-8 md:px-8 md:pt-4 md:pb-0 2xl:px-0">
+            <div className="flex flex-col md:flex-row md:items-start xl:items-center xl:justify-between xl:pt-3 xl:pr-6 wide:pr-8 2xl:pt-6 2xl:pr-0">
+              <div className="flex flex-col gap-8 md:w-29/60 md:shrink-0 lg:w-5/12 xl:w-1/2 wide:w-6/13 2xl:w-2/5">
+                <div className="relative flex flex-col items-center gap-4 text-center md:items-start md:gap-6 md:text-left xl:gap-8">
+                  <p className="text-caption uppercase md:text-body">UI-дизайнерка · Figma</p>
+                  <h1 className="text-display-mobile break-words md:text-display-tablet md:whitespace-nowrap xl:text-display">
+                    Від ідеї
+                    <br aria-hidden="true" />
+                    до екранів
+                    <br aria-hidden="true" />
+                    разом.
+                  </h1>
+                  <p className="text-lead-mobile w-full md:text-lead xl:w-9/10 wide:w-7/8 2xl:w-5/6">
+                    Допоможу стартапам і малому бізнесу пройти шлях від ідеї до готових UI-екранів у Figma —
+                    разом, крок за кроком.
+                  </p>
+                  {/* «?!» на телефоні стоїть біля заголовка */}
                   <Image
                     src={questionExclamation}
                     alt=""
                     aria-hidden="true"
-                    className="absolute -top-2/31 left-20/31 hidden w-3/8 max-w-none rotate-23 lg:block xl:-top-1/29 xl:left-3/5 xl:w-15/31 wide:-top-1/100 wide:left-8/15 wide:w-13/27 2xl:-top-1/15 2xl:left-27/58 2xl:w-13/22"
+                    sizes="30vw"
+                    className="absolute top-1/13 left-17/22 w-12/53 rotate-25 md:hidden"
                   />
+                </div>
+                {/* З 1280 px відступ 96 px: три кроки по 32 px */}
+                <div className="xl:pt-8">
+                  <div className="xl:pt-8">
+                    <div className="flex flex-col gap-6 xl:flex-row xl:items-center">
+                      <Button href="#cases" icon="arrow" className="max-md:h-15">
+                        Переглянути роботи
+                      </Button>
+                      <Button href="#contacts" variant="secondary" icon="arrow" className="max-md:h-15">
+                        Написати мені
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                {/* На телефоні соцмережі в ряд під кнопками; 48 px між іконками: gap 24 + по 12 px з боків */}
+                <SocialLinks
+                  className="flex items-center justify-center gap-6 md:hidden"
+                  itemClassName="px-3"
+                />
+              </div>
+
+              {/*
+                Портрет зі стікером і декором. До 1280 px позиції рахуються від внутрішнього блока
+                (його пропорції вміщують стікер), з 1280 px від зовнішнього.
+                Від 1024 до 1379 px весь блок зменшений на 10%, нижній край лишається на місці.
+              */}
+              <div className="sm:mx-auto sm:w-2/3 md:mx-0 md:w-auto md:flex-1 md:pt-6 lg:max-roomy:origin-bottom lg:max-roomy:scale-90 lg:pt-0 xl:relative xl:w-25/53 xl:flex-none xl:pt-8 xl:pb-4 wide:w-41/80 wide:pb-0 2xl:w-10/21">
+                <div className="pt-6 lg:pt-2 xl:pt-0">
+                  <div className="relative aspect-343/298 md:aspect-364/445 lg:aspect-527/548 xl:static xl:aspect-auto xl:pt-2 wide:pt-6">
+                    <Image
+                      src={portraitCircle}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute top-1/6 left-7/45 hidden w-29/35 max-w-none xl:block wide:top-3/14 wide:left-7/24 wide:w-13/18 2xl:hidden"
+                    />
+                    <Image
+                      src={portraitCircleWide}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute top-2/21 left-2/7 hidden w-29/40 max-w-none 2xl:block"
+                    />
+                    <div className="relative ml-auto aspect-portrait w-4/7 overflow-hidden md:left-4/27 md:ml-0 md:w-7/9 lg:left-6/35 lg:w-31/42 xl:left-0 xl:w-19/21 wide:w-3/4 2xl:w-19/28">
+                      <Image
+                        src={portrait}
+                        alt="Портрет Олесі Стецюх з квітковим татуюванням"
+                        preload
+                        sizes="(min-width: 1280px) 560px, (min-width: 768px) 450px, 70vw"
+                        className="absolute -top-3/17 -left-2/25 w-8/7 max-w-none"
+                      />
+                    </div>
+                    <ul
+                      aria-label="Етапи роботи"
+                      className="absolute top-2/25 left-1/25 flex flex-col items-center text-micro uppercase md:hidden"
+                    >
+                      {processRows.map((row) => (
+                        <li key={row[0]} className="flex gap-2">
+                          <Bullet />
+                          {row.map((step) => (
+                            <span key={step} className="contents">
+                              <span>{step}</span>
+                              <Bullet />
+                            </span>
+                          ))}
+                        </li>
+                      ))}
+                    </ul>
+                    <Image
+                      src={sticker}
+                      alt="Нічого складного, лише робочі рішення!"
+                      sizes="(min-width: 1536px) 400px, (min-width: 768px) 320px, 65vw"
+                      className="absolute top-21/58 -left-1/26 w-34/55 max-w-none md:top-3/7 md:w-7/9 lg:top-23/43 lg:-left-1/30 lg:w-7/13 xl:top-23/35 xl:-left-5/27 xl:w-11/21 wide:top-31/50 wide:-left-3/17 wide:w-9/19 2xl:top-14/25 2xl:-left-11/39 2xl:w-17/31"
+                    />
+                    {/* На 768 «?!» у макеті немає */}
+                    <Image
+                      src={questionExclamation}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute -top-2/31 left-20/31 hidden w-3/8 max-w-none rotate-23 lg:block xl:-top-1/29 xl:left-3/5 xl:w-15/31 wide:-top-1/100 wide:left-8/15 wide:w-13/27 2xl:-top-1/15 2xl:left-27/58 2xl:w-13/22"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         {/* Стрічка процесу: з 768 px під героєм, з 1280 px в один рядок. Від 821 до 1023 px на 24 px ближче */}
-        <div className="hidden md:block md:px-8 md:pt-6 compact:pt-0 lg:mx-auto lg:w-113/128 lg:px-8 lg:pt-0 xl:w-53/65 xl:px-0 xl:pt-8 wide:w-5/6 2xl:w-7/8">
+        <div className="hidden md:block md:px-8 md:pt-6 compact:pt-0 lg:pt-0 xl:pt-8">
           {/* Відступ зверху з 2xl 96 px: три кроки по 32 px */}
-          <div className="2xl:pt-8">
+          <div className="lg:px-8 2xl:pt-8">
             <ul
               aria-label="Етапи роботи"
-              className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 px-6 py-6 text-body uppercase lg:py-4 xl:justify-between xl:gap-2 xl:px-0 xl:py-8"
+              className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 px-6 py-6 text-body uppercase lg:py-4 xl:justify-between xl:gap-2 xl:py-8"
             >
               <li aria-hidden="true" className="text-lead font-light">
                 •
