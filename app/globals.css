@@ -72,7 +72,7 @@
   --text-title-tablet--letter-spacing: 0px;
   --text-title-tablet--font-weight: 700;
 
-  --text-title-mobile: 24px; /* заголовок секції на телефоні, назва картки на телефоні й від 1024 px */
+  --text-title-mobile: 24px; /* заголовок секції на телефоні, назва картки від 1024 px */
   --text-title-mobile--line-height: 32px;
   --text-title-mobile--letter-spacing: 0px;
   --text-title-mobile--font-weight: 700;
