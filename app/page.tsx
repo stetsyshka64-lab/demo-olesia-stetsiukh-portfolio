@@ -271,7 +271,7 @@ export default function Home() {
                       src={questionExclamation}
                       alt=""
                       aria-hidden="true"
-                      className="absolute -top-2/31 left-20/31 hidden w-3/8 max-w-none rotate-23 lg:block xl:-top-1/29 xl:left-3/5 xl:w-15/31 wide:-top-1/100 wide:left-8/15 wide:w-13/27 2xl:-top-1/15 2xl:left-27/58 2xl:w-13/22"
+                      className="absolute -top-2/31 left-20/31 hidden w-3/8 max-w-none rotate-23 lg:block xl:-top-1/29 xl:left-3/5 xl:w-15/31 wide:-top-1/100 wide:left-8/15 wide:w-13/27"
                     />
                   </div>
                 </div>
