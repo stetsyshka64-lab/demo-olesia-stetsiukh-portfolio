@@ -182,10 +182,15 @@ export default function Home() {
                     <br aria-hidden="true" />
                     разом.
                   </h1>
-                  <p className="text-lead-mobile w-full md:text-lead xl:w-9/10 wide:w-7/8 2xl:w-5/6">
-                    Допоможу стартапам і малому бізнесу пройти шлях від ідеї до готових UI-екранів у Figma —
-                    разом, крок за кроком.
-                  </p>
+                  {/* Праве поле ліда з кроків: з 1280 px 56 (32 + 24), з 2xl 104 (32 + 32 + 8 + 32) */}
+                  <div className="w-full 2xl:pr-8">
+                    <div className="xl:pr-8 2xl:mr-2">
+                      <p className="text-lead-mobile md:text-lead xl:pr-6 2xl:pr-8">
+                        Допоможу стартапам і малому бізнесу пройти шлях від ідеї до готових UI-екранів у Figma —
+                        разом, крок за кроком.
+                      </p>
+                    </div>
+                  </div>
                   {/* «?!» на телефоні стоїть біля заголовка */}
                   <Image
                     src={questionExclamation}
