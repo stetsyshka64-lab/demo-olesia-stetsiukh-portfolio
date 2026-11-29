@@ -1,5 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import softCircle from "@/assets/hero-circle-soft.svg";
+import softCircleMobile from "@/assets/hero-circle-soft-mobile.svg";
+import softCircleTablet from "@/assets/hero-circle-soft-tablet.svg";
 import arrow1 from "@/assets/process-arrow-1.svg";
 import arrow1Mobile from "@/assets/process-arrow-1-mobile.svg";
 import arrow1Tablet from "@/assets/process-arrow-1-tablet.svg";
@@ -7,7 +10,6 @@ import arrow2 from "@/assets/process-arrow-2.svg";
 import arrow2Mobile from "@/assets/process-arrow-2-mobile.svg";
 import arrow2Tablet from "@/assets/process-arrow-2-tablet.svg";
 import badge from "@/assets/process-badge.svg";
-import circle from "@/assets/process-circle.svg";
 import flow from "@/assets/process-flow-3d.png";
 import monitor from "@/assets/process-monitor-3d.png";
 import phone from "@/assets/process-phone-3d.png";
@@ -87,7 +89,49 @@ function Offset({ pads, children }: { pads: string[]; children: ReactNode }) {
 /** Секція 3 «Процес роботи»: три кроки з 3D-іконками зигзагом, з’єднані пунктирними лініями. */
 export function Process() {
   return (
-    <SectionShell id="process" title="Процес роботи" titleClassName="text-title-mobile md:text-title-tablet lg:text-title">
+    <SectionShell
+      id="process"
+      title="Процес роботи"
+      titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
+      decor={
+        <>
+          {/*
+            Великі рожеві кола з кадрів 375, 768 і 1440. Ширина й лівий край — частки ширини сторінки,
+            зсув по вертикалі — частка самого кола, тому від верху секції все росте разом із шириною.
+          */}
+          <Image
+            src={softCircleMobile}
+            alt=""
+            className="absolute top-0 -left-17/375 w-98/75 max-w-lg translate-y-7/24 narrow:hidden"
+          />
+          {/*
+            Від lg коло лишається 760 px, а видима його частина така сама, як на 768.
+            Праві кола від md трохи нижчі, ніж у кадрах, а від xl ще й не ширші за 1152 px:
+            інакше вони торкаються правого кола героя або перетинаються з ним.
+          */}
+          <Image
+            src={softCircleTablet}
+            alt=""
+            className="absolute top-0 left-577/768 hidden w-95/96 max-w-none -translate-y-3/8 md:block lg:left-833/1024 lg:w-95/128 xl:hidden"
+          />
+          <Image
+            src={softCircleTablet}
+            alt=""
+            className="absolute top-0 -left-77/192 hidden w-95/96 max-w-none -translate-y-3/20 md:block lg:-left-77/256 lg:w-95/128 xl:hidden"
+          />
+          <Image
+            src={softCircle}
+            alt=""
+            className="absolute top-0 left-19/30 hidden w-803/1440 max-w-6xl -translate-y-1/4 xl:block"
+          />
+          <Image
+            src={softCircle}
+            alt=""
+            className="absolute top-0 -left-35/144 hidden w-803/1440 max-w-none translate-y-3/20 xl:block"
+          />
+        </>
+      }
+    >
       <div className="pt-8 md:pt-6">
         <div className="md:pt-6">
           {/* На телефоні ширина обмежена, щоб лінії не відходили від кроків. */}
@@ -122,7 +166,6 @@ export function Process() {
                   <Offset pads={step.offsets}>
                     <div className="flex flex-col items-center gap-2 px-2 text-center xl:gap-4">
                       <div className="relative size-28 md:size-32 lg:size-36 xl:size-44">
-                        <Image src={circle} alt="" className="size-full" />
                         <div className="absolute inset-0 p-2 xl:p-3">
                           <Image
                             src={step.icon}

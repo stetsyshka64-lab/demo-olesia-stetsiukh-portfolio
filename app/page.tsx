@@ -9,8 +9,9 @@ import { Process } from "@/src/components/sections/Process";
 
 export default function Home() {
   return (
-    // Обгортка тримає декор героя, закріплену шапку й футер поза <main>
-    <div className="relative min-h-screen overflow-clip bg-canvas">
+    // Обгортка тримає декор героя, закріплену шапку й футер поза <main>.
+    // isolate: кола секцій із -z-10 лишаються над фоном сторінки, але під вмістом.
+    <div className="relative isolate min-h-screen overflow-clip bg-canvas">
       <Header />
       <main id="top">
         <Hero />

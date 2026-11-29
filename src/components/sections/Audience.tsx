@@ -5,6 +5,7 @@ import paper from "@/assets/audience-paper.svg";
 import paperMobile from "@/assets/audience-paper-mobile.svg";
 import paperTablet from "@/assets/audience-paper-tablet.svg";
 import shop from "@/assets/audience-shop-3d.png";
+import softCircleMobile from "@/assets/hero-circle-soft-mobile.svg";
 import { SectionShell } from "./SectionShell";
 
 // Нахили листка й іконки в кожної картки свої, щоб ряд виглядав наклеєним від руки.
@@ -24,6 +25,14 @@ export function Audience() {
       // До 767 px під стікером героя вже є порожнє місце: разом із pt-4 виходить близько 64 px.
       // scroll-mt тримає заголовок нижче закріпленої шапки після переходу на якір.
       spacingClassName="scroll-mt-section pt-4 md:scroll-mt-0 md:pt-section"
+      // Рожеве коло праворуч за картками є лише в кадрі 375. Від 496 px воно майже торкалося б кола героя.
+      decor={
+        <Image
+          src={softCircleMobile}
+          alt=""
+          className="absolute top-0 left-142/375 w-98/75 max-w-lg translate-y-10/29 narrow:hidden"
+        />
+      }
     >
       {/* Над картками місце під іконки: 40 px на телефоні, 56 від sm, 64 від md, 80 від xl.
           Три картки в ряд уже від sm (640 px): рішення саме для цієї секції. */}
