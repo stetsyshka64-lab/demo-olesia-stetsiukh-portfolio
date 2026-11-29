@@ -33,9 +33,14 @@ function goToField(event: MouseEvent<HTMLAnchorElement>, id: string) {
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submit, { status: "idle" });
   const summaryRef = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
 
   // Кожна відповідь — новий об'єкт state, тому фокус переходить і після повторних помилок.
   useEffect(() => {
+    // Повідомлення про збій стоїть над формою, а натискають кнопку під нею: показуємо його.
+    // Фокус лишається на кнопці, щоб натиснути ще раз.
+    if (state.status === "failed") statusRef.current?.scrollIntoView({ block: "center" });
+
     const summary = summaryRef.current;
     if (state.status !== "invalid" || !summary) return;
 
@@ -64,6 +69,19 @@ export function ContactForm() {
 
   return (
     <div className="flex flex-col gap-6">
+      {/* Контейнер є на сторінці завжди, щоб скрінрідер прочитав текст, який з'явиться. */}
+      <div ref={statusRef} role="status" className="text-center text-body empty:sr-only md:text-left">
+        {state.status === "success" && <p>{texts.success}</p>}
+        {state.status === "failed" && !pending && (
+          <p className="text-danger">
+            {texts.failure}{" "}
+            <a href={`mailto:${texts.failureEmail}`} className={`break-words ${link}`}>
+              {texts.failureEmail}
+            </a>
+          </p>
+        )}
+      </div>
+
       {state.status !== "success" && (
         <>
           {state.status === "invalid" && (
@@ -140,19 +158,6 @@ export function ContactForm() {
           </form>
         </>
       )}
-
-      {/* Контейнер є на сторінці завжди, щоб скрінрідер прочитав текст, який з'явиться. */}
-      <div role="status" className="text-center text-body empty:sr-only md:text-left">
-        {state.status === "success" && <p>{texts.success}</p>}
-        {state.status === "failed" && !pending && (
-          <p className="text-danger">
-            {texts.failure}{" "}
-            <a href={`mailto:${texts.failureEmail}`} className={`break-words ${link}`}>
-              {texts.failureEmail}
-            </a>
-          </p>
-        )}
-      </div>
     </div>
   );
 }

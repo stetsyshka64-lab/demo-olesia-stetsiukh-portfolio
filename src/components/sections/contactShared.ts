@@ -57,12 +57,19 @@ export function readValues(formData: FormData): ContactValues {
   return { name: read("name"), email: read("email"), message: read("message") };
 }
 
+/** Значення без пробілів по краях: такими їх перевіряємо й надсилаємо. */
+export function cleanValues(values: ContactValues): ContactValues {
+  return {
+    name: values.name.trim(),
+    email: values.email.trim(),
+    // Форма надсилає перенесення рядка як \r\n: рахуємо його одним символом, як бачить людина.
+    message: values.message.replace(/\r\n/g, "\n").trim(),
+  };
+}
+
 /** Перевірки полів. Пробіли на початку й у кінці значень не враховуються. */
 export function validate(values: ContactValues): ContactErrors {
-  const name = values.name.trim();
-  const email = values.email.trim();
-  // Форма надсилає перенесення рядка як \r\n: рахуємо його одним символом, як бачить людина.
-  const message = values.message.replace(/\r\n/g, "\n").trim();
+  const { name, email, message } = cleanValues(values);
   const errors: ContactErrors = {};
 
   if (!name) errors.name = texts.errors.nameEmpty;
