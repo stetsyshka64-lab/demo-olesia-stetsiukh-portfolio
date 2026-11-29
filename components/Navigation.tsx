@@ -23,9 +23,9 @@ export type NavigationProps = {
 };
 
 const defaultItems: NavigationItem[] = [
-  { label: "Роботи", href: "#cases" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Роботи", href: "/#cases" },
+  { label: "Про мене", href: "/#about" },
+  { label: "Контакти", href: "/#contacts" },
 ];
 
 const focusRing = "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";

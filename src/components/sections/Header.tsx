@@ -4,10 +4,11 @@ import { Button } from "@/components/Button";
 import { Navigation } from "@/components/Navigation";
 
 // Пункти меню ведуть на якорі секцій головної: окремих сторінок ще немає.
+// Адреси починаються з «/», щоб посилання працювали з будь-якої сторінки.
 const navItems = [
-  { label: "Роботи", href: "#cases" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Роботи", href: "/#cases" },
+  { label: "Про мене", href: "/#about" },
+  { label: "Контакти", href: "/#contacts" },
 ];
 
 /** Секція 0, навігація: закріплена шапка з логотипом, меню й кнопкою. */
@@ -32,7 +33,7 @@ export function Header() {
             <Navigation items={navItems} />
             {/* На телефоні кнопки в шапці немає */}
             <div className="hidden md:flex">
-              <Button href="#contacts" variant="tinted" className="md:px-4">
+              <Button href="/#contacts" variant="tinted" className="md:px-4">
                 Написати
               </Button>
             </div>

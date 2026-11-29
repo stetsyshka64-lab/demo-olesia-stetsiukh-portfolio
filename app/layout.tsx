@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/src/components/sections/Footer";
+import { Header } from "@/src/components/sections/Header";
 import { unbounded } from "./fonts";
 import "./globals.css";
 
@@ -10,7 +12,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk" className={unbounded.variable}>
-      <body>{children}</body>
+      <body>
+        {/* Спільна обгортка сторінок тримає декор, закріплену шапку й футер поза <main>.
+            isolate: кола секцій із -z-10 лишаються над фоном сторінки, але під вмістом. */}
+        <div className="relative isolate min-h-screen overflow-clip bg-canvas">
+          <Header />
+          {children}
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }
