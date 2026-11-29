@@ -136,7 +136,7 @@ export function Hero() {
             <div className="flex flex-col md:flex-row md:items-start xl:items-center xl:justify-between xl:pt-3 xl:pr-6 wide:pr-8 2xl:pt-6 2xl:pr-0">
               <div className="flex flex-col gap-8 md:w-29/60 md:shrink-0 lg:w-5/12 xl:w-1/2 wide:w-6/13 2xl:w-2/5">
                 <div className="relative flex flex-col items-center gap-4 text-center md:items-start md:gap-6 md:text-left xl:gap-8">
-                  <p className="text-caption uppercase md:text-body">UI-дизайнерка · Figma</p>
+                  <p className="text-caption uppercase md:text-body">UI/UX-дизайнерка · Figma</p>
                   <h1 className="text-display-mobile break-words md:text-display-tablet md:whitespace-nowrap xl:text-display">
                     Від ідеї
                     <br aria-hidden="true" />
