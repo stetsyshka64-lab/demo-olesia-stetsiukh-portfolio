@@ -30,7 +30,7 @@ export function Audience() {
         <Image
           src={softCircleMobile}
           alt=""
-          className="absolute top-0 left-142/375 w-98/75 max-w-lg translate-y-10/29 narrow:hidden"
+          className="absolute top-0 left-142/375 w-98/75 max-w-lg translate-y-1/2 narrow:hidden"
         />
       }
     >

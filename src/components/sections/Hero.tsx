@@ -143,11 +143,6 @@ export function Hero() {
                     </div>
                   </div>
                 </div>
-                {/* На телефоні соцмережі в ряд під кнопками; 48 px між іконками: gap 24 + по 12 px з боків */}
-                <SocialLinks
-                  className="flex items-center justify-center gap-6 md:hidden"
-                  itemClassName="px-3"
-                />
               </div>
 
               {/*
@@ -243,7 +238,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Соцмережі з 768 px: висота від верху рахується в тому ж кадрі, що й декор */}
+      {/* Соцмережі лише з 768 px (на телефоні вони є у футері): висота від верху рахується в тому ж кадрі, що й декор */}
       <div className="pointer-events-none absolute inset-x-0 top-0 hidden md:block md:aspect-32/45 lg:aspect-128/135 xl:aspect-65/54 wide:aspect-4/3 2xl:aspect-16/9">
         {/* Між іконками 24 px, з 1280 px 48 px (gap 24 + по 12 px зверху й знизу) */}
         <SocialLinks
