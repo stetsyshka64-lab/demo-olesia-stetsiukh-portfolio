@@ -5,8 +5,8 @@ type SectionShellProps = {
   id: string;
   /** Заголовок секції. */
   title: string;
-  /** HTML-елемент обгортки. */
-  as?: "section" | "footer";
+  /** Рівень заголовка: `h1`, якщо це головний заголовок окремої сторінки. */
+  titleAs?: "h1" | "h2";
   /** Додаткові класи зовнішнього елемента. */
   className?: string;
   /** Класи розміру заголовка. */
@@ -20,14 +20,14 @@ type SectionShellProps = {
 };
 
 /**
- * Спільна обгортка секцій головної: бокові поля 16 px, від md 32 px, від lg 64 px (два по 32),
+ * Спільна обгортка секцій сторінок: бокові поля 16 px, від md 32 px, від lg 64 px (два по 32),
  * ширина контенту max-w-page, відстань від попередньої секції pt-section.
  * Відстань задана внутрішнім відступом, тому після переходу на якір заголовок стоїть нижче шапки.
  */
 export function SectionShell({
   id,
   title,
-  as: Element = "section",
+  titleAs: Title = "h2",
   className = "",
   titleClassName = "text-heading",
   spacingClassName = "pt-section",
@@ -37,7 +37,7 @@ export function SectionShell({
   const titleId = `${id}-title`;
 
   return (
-    <Element
+    <section
       id={id}
       aria-labelledby={titleId}
       className={`relative px-4 md:px-8 ${spacingClassName} ${className}`}
@@ -50,12 +50,12 @@ export function SectionShell({
       )}
       <div className="lg:px-8">
         <div className="mx-auto w-full max-w-page">
-          <h2 id={titleId} className={`text-center md:text-left ${titleClassName}`}>
+          <Title id={titleId} className={`text-center md:text-left ${titleClassName}`}>
             {title}
-          </h2>
+          </Title>
           {children}
         </div>
       </div>
-    </Element>
+    </section>
   );
 }

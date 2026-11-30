@@ -14,8 +14,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="uk" className={unbounded.variable}>
       <body>
         {/* Спільна обгортка сторінок тримає декор, закріплену шапку й футер поза <main>.
-            isolate: кола секцій із -z-10 лишаються над фоном сторінки, але під вмістом. */}
-        <div className="relative isolate min-h-screen overflow-clip bg-canvas">
+            isolate: кола секцій із -z-10 лишаються над фоном сторінки, але під вмістом.
+            Колонка flex: на коротких сторінках футер стоїть унизу екрана. */}
+        <div className="relative isolate flex min-h-screen flex-col overflow-clip bg-canvas">
           <Header />
           {children}
           <Footer />

@@ -7,10 +7,8 @@ import portrait from "@/assets/hero-portrait-cutout.png";
 import portraitCircle from "@/assets/hero-portrait-circle-grain.svg";
 import portraitCircleWide from "@/assets/hero-portrait-circle-grain-wide.svg";
 import questionExclamation from "@/assets/hero-question-exclamation-3d.png";
-import socialBehance from "@/assets/social-behance.svg";
-import socialLinkedin from "@/assets/social-linkedin.svg";
-import socialTelegram from "@/assets/social-telegram.svg";
 import sticker from "@/assets/hero-sticker-3d.png";
+import { SocialLinks } from "./SocialLinks";
 
 const processSteps = [
   "UI/UX",
@@ -30,36 +28,6 @@ const processRows = [
   processSteps.slice(5, 6),
   processSteps.slice(6),
 ];
-
-const socials = [
-  { label: "Telegram", href: "https://t.me/OlaStetsukh", icon: socialTelegram },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/olesia-stetsiukh-aa0279408/",
-    icon: socialLinkedin,
-  },
-  { label: "Behance", href: "https://www.behance.net/970dfa27", icon: socialBehance },
-];
-
-function SocialLinks({ className, itemClassName }: { className: string; itemClassName?: string }) {
-  return (
-    <ul className={className}>
-      {socials.map((social) => (
-        <li key={social.label} className={itemClassName}>
-          <a
-            href={social.href}
-            aria-label={social.label}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block outline-offset-2 motion-safe:transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-2 focus-visible:outline-ink"
-          >
-            <Image src={social.icon} alt="" aria-hidden="true" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function Bullet({ className }: { className?: string }) {
   return (

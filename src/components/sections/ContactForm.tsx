@@ -29,11 +29,17 @@ function goToField(event: MouseEvent<HTMLAnchorElement>, id: string) {
   field.scrollIntoView({ block: "center" });
 }
 
-/** Форма заявки секції «Контакти». */
-export function ContactForm() {
+type ContactFormProps = {
+  /** Після успішного надсилання перевести фокус на повідомлення. */
+  focusOnSuccess?: boolean;
+};
+
+/** Форма заявки: секція «Контакти» головної й сторінка `/contacts`. */
+export function ContactForm({ focusOnSuccess = false }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submit, { status: "idle" });
   const summaryRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const successFocus = focusOnSuccess && state.status === "success";
 
   // Кожна відповідь — новий об'єкт state, тому фокус переходить і після повторних помилок.
   useEffect(() => {
@@ -41,12 +47,17 @@ export function ContactForm() {
     // Фокус лишається на кнопці, щоб натиснути ще раз.
     if (state.status === "failed") statusRef.current?.scrollIntoView({ block: "center" });
 
-    const summary = summaryRef.current;
-    if (state.status !== "invalid" || !summary) return;
+    // Після успіху форма з кнопкою зникає: фокус переходить на повідомлення, щоб не загубитися.
+    const target = successFocus
+      ? statusRef.current
+      : state.status === "invalid"
+        ? summaryRef.current
+        : null;
+    if (!target) return;
 
-    summary.focus({ preventScroll: true });
-    summary.scrollIntoView({ block: "center" });
-  }, [state]);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center" });
+  }, [state, successFocus]);
 
   const values = state.status === "invalid" || state.status === "failed" ? state.values : null;
   const errors = state.status === "invalid" ? state.errors : {};
@@ -70,7 +81,15 @@ export function ContactForm() {
   return (
     <div className="flex flex-col gap-6">
       {/* Контейнер є на сторінці завжди, щоб скрінрідер прочитав текст, який з'явиться. */}
-      <div ref={statusRef} role="status" className="text-center text-body empty:sr-only md:text-left">
+      <div
+        ref={statusRef}
+        role="status"
+        tabIndex={successFocus ? -1 : undefined}
+        className={
+          "text-center text-body empty:sr-only md:text-left" +
+          (successFocus ? " outline-offset-2 focus:outline-2 focus:outline-ink" : "")
+        }
+      >
         {state.status === "success" && <p>{texts.success}</p>}
         {state.status === "failed" && !pending && (
           <p className="text-danger">

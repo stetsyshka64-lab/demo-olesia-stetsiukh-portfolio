@@ -1,6 +1,18 @@
-import { SectionShell } from "./SectionShell";
+import { behance, linkedin, SocialLinks, telegram } from "./SocialLinks";
 
-/** Секція 7, футер. Вміст ще не зверстаний. */
+/**
+ * Секція 7, футер (docs/layout.md): канали зв'язку й підпис під розділювачем.
+ * На всіх ширинах колонка по центру: іконки над підписом.
+ */
 export function Footer() {
-  return <SectionShell as="footer" id="footer" title="Футер" className="pb-8" />;
+  return (
+    // pt-section відділяє футер від останньої секції; mt-auto тримає його внизу на коротких сторінках.
+    <footer id="footer" className="mt-auto pt-section">
+      {/* Фон surface і розділювач на всю ширину сторінки */}
+      <div className="flex flex-col items-center gap-4 border-t border-line-subtle bg-surface px-4 py-8 text-center">
+        <SocialLinks items={[telegram, behance, linkedin]} className="flex items-center gap-6" />
+        <p className="text-caption">© 2026 Олеся Стецюх</p>
+      </div>
+    </footer>
+  );
 }
