@@ -24,7 +24,7 @@ export type NavigationProps = {
 
 const defaultItems: NavigationItem[] = [
   { label: "Роботи", href: "/#cases" },
-  { label: "Про мене", href: "/#about" },
+  { label: "Про мене", href: "/about" },
   { label: "Контакти", href: "/contacts" },
 ];
 
