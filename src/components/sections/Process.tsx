@@ -108,6 +108,7 @@ export function Process() {
             Від lg коло лишається 760 px, а видима його частина така сама, як на 768.
             Праві кола від md трохи нижчі, ніж у кадрах, а від xl ще й не ширші за 1152 px:
             інакше вони торкаються правого кола героя або перетинаються з ним.
+            Ліве коло від xl стоїть вище, ніж у кадрі, щоб не перетинатися з колом під кнопкою «Про мене».
           */}
           <Image
             src={softCircleTablet}
@@ -117,7 +118,7 @@ export function Process() {
           <Image
             src={softCircleTablet}
             alt=""
-            className="absolute top-0 -left-77/192 hidden w-95/96 max-w-none -translate-y-3/20 md:block lg:-left-77/256 lg:w-95/128 xl:hidden"
+            className="absolute top-0 -left-77/192 hidden w-95/96 max-w-3xl -translate-y-3/20 md:block lg:-left-77/256 lg:w-95/128 xl:hidden"
           />
           <Image
             src={softCircle}
@@ -127,7 +128,7 @@ export function Process() {
           <Image
             src={softCircle}
             alt=""
-            className="absolute top-0 -left-35/144 hidden w-803/1440 max-w-none translate-y-3/20 xl:block"
+            className="absolute top-0 -left-35/144 hidden w-803/1440 max-w-3xl -translate-y-1/12 xl:block"
           />
         </>
       }

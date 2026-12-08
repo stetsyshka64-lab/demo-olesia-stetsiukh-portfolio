@@ -1,3 +1,5 @@
+import Image from "next/image";
+import softCircle from "@/assets/hero-circle-soft.svg";
 import { Button } from "@/components/Button";
 import { SectionShell } from "./SectionShell";
 
@@ -13,9 +15,17 @@ export function About() {
           Я Олеся, UI/UX-дизайнерка-початківець: створюю в Figma дизайн лендингів, вебсайтів і мобільних застосунків.
           Мій принцип у роботі: не ускладнювати, а робити просто й зрозуміло.
         </p>
-        <Button href="/about" variant="secondary" icon="arrow" className="max-md:h-15 max-md:w-full">
-          Більше про мене
-        </Button>
+        {/* Коло прив'язане до кнопки, тому на будь-якій ширині вона стоїть на рожевому (разовий декор) */}
+        <div className="relative max-md:w-full">
+          <Image
+            src={softCircle}
+            alt=""
+            className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-4/3 max-w-none -translate-1/2 md:w-lg"
+          />
+          <Button href="/about" variant="secondary" icon="arrow" className="max-md:h-15 max-md:w-full">
+            Більше про мене
+          </Button>
+        </div>
       </div>
     </SectionShell>
   );

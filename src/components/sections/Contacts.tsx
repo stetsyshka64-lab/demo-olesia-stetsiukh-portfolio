@@ -5,7 +5,7 @@ import { SectionShell } from "./SectionShell";
 /** Секція 6 «Контакти»: форма заявки й під нею блок із кнопкою на /contacts. */
 export function Contacts() {
   return (
-    <SectionShell id="contacts" title="Контакти" titleClassName="text-title-mobile md:text-title-tablet lg:text-title">
+    <SectionShell id="contacts" title="Залиште заявку, і я зв'яжуся з вами" titleClassName="text-title-mobile md:text-title-tablet lg:text-title">
       <div className="flex flex-col gap-8 pt-8">
         <ContactForm />
         {/* Окремий блок на surface, щоб шлях на /contacts не губився під формою */}
