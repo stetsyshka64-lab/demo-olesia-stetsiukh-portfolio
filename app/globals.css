@@ -11,6 +11,8 @@
   --color-*: initial;
   --radius-*: initial;
   --text-*: initial;
+  --font-weight-*: initial;
+  --drop-shadow-*: initial;
 
   /* Кольори */
   --color-canvas: #faf8f8; /* фон сторінки */
@@ -25,6 +27,12 @@
 
   /* Шрифт: Unbounded підключається в app/fonts.ts */
   --font-sans: var(--font-unbounded), sans-serif;
+
+  /* Окрема жирність поза парами --text-*: розділювач «•» у стрічці етапів (font-light). */
+  --font-weight-light: 300;
+
+  /* Тінь 3D-іконок і листків (drop-shadow-lg); колір задає клас drop-shadow-ink/20. */
+  --drop-shadow-lg: 0 4px 4px rgb(0 0 0 / 0.15);
 
   /* Радіуси */
   --radius-control: 2px; /* кнопки, поля */
@@ -118,6 +126,25 @@
 
   /* Відступи окремо не оголошуємо (стандартний крок Tailwind 4px).
      Дозволені тільки числа 2, 3, 4, 6, 8 у класах (8, 12, 16, 24, 32 px), наприклад p-4. */
+}
+
+/*
+  Кольори картинок із assets/. SVG, підключені як картинки, не читають змінні CSS,
+  тому ті самі значення записані й у файлах: змінюючи тут, онови SVG.
+  Класів із цими кольорами в коді не пишемо.
+  static: змінні є в CSS, хоча класи з ними не використовуються.
+*/
+@theme static {
+  --color-glow: #f21f49; /* м'які рожеві кола (з прозорістю у файлі) */
+  --color-shade-light: #bda6ab; /* коло за портретом: світлий край градієнта */
+  --color-shade-dark: #584d4d; /* коло за портретом: темний край градієнта */
+  --color-brand-telegram: #229ed9;
+  --color-brand-telegram-light: #2aabee;
+  --color-brand-linkedin: #0076b2;
+  --color-brand-behance: #1a6992;
+  --color-brand-behance-bright: #005cff;
+  --color-brand-behance-deep: #0047ad;
+  --color-on-brand: #ffffff; /* знак на іконці соцмережі */
 }
 
 @layer base {

@@ -20,6 +20,19 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
   <ColorItem title="danger" subtitle="помилка: текст і межа поля (пропозиція)" colors={["var(--color-danger)"]} />
 </ColorPalette>
 
+## Кольори картинок
+
+Лише для SVG у `assets/`: рожеві кола, коло за портретом, іконки соцмереж. Класів із цими кольорами в коді не пишемо. SVG, підключені як картинки, не читають змінні, тому значення записані й у самих файлах: змінюючи токен, треба оновити файл.
+
+<ColorPalette>
+  <ColorItem title="glow" subtitle="м'які рожеві кола" colors={["var(--color-glow)"]} />
+  <ColorItem title="shade" subtitle="коло за портретом: light, dark" colors={["var(--color-shade-light)", "var(--color-shade-dark)"]} />
+  <ColorItem title="brand-telegram" subtitle="іконка Telegram" colors={["var(--color-brand-telegram)", "var(--color-brand-telegram-light)"]} />
+  <ColorItem title="brand-linkedin" subtitle="іконка LinkedIn" colors={["var(--color-brand-linkedin)"]} />
+  <ColorItem title="brand-behance" subtitle="іконка Behance" colors={["var(--color-brand-behance)", "var(--color-brand-behance-bright)", "var(--color-brand-behance-deep)"]} />
+  <ColorItem title="on-brand" subtitle="знак на іконці соцмережі" colors={["var(--color-on-brand)"]} />
+</ColorPalette>
+
 ## Шрифт
 
 Unbounded. Підключений у `app/fonts.ts` з латиницею й кирилицею.
@@ -76,6 +89,18 @@ Unbounded. Підключений у `app/fonts.ts` з латиницею й к�
   <div>
     <div className="text-micro uppercase">• UI/UX • Research •</div>
     <div className="text-caption text-ink-muted">text-micro: 10 / 20, 400 (етапи роботи на телефоні)</div>
+  </div>
+</div>
+
+## Жирність і тінь
+
+Жирність тексту задана разом із розмірами. Окремо є тільки `font-light` (розділювач «•») і тінь `drop-shadow-lg` (3D-іконки та листки, колір — `drop-shadow-ink/20`).
+
+<div className="sb-unstyled flex items-center gap-8 bg-canvas p-6 font-sans text-ink">
+  <div className="text-lead font-light">• font-light</div>
+  <div className="flex items-center gap-3">
+    <div className="size-8 bg-surface drop-shadow-lg drop-shadow-ink/20" />
+    <div className="text-caption">drop-shadow-lg</div>
   </div>
 </div>
 
