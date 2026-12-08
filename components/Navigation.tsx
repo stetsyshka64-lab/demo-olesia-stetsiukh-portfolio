@@ -66,7 +66,7 @@ export function Navigation({
           aria-controls={listId}
           aria-label={menuLabel}
           // Іконка вже має власну рамку, тому рамку, заливку й відступи кнопки прибрано.
-          className="max-md:border-transparent max-md:bg-transparent max-md:p-0 max-md:hover:bg-line-subtle"
+          className="max-md:size-11 max-md:border-transparent max-md:bg-transparent max-md:p-0 max-md:hover:bg-line-subtle"
           onClick={() => setOpen((value) => !value)}
         >
           {open ? (
@@ -105,7 +105,7 @@ export function Navigation({
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={
-                  "block border px-4 py-2 text-caption uppercase text-ink rounded-control md:px-2 lg:px-4 " +
+                  "block border px-4 py-2 max-md:flex max-md:min-h-11 max-md:items-center text-caption uppercase text-ink rounded-control md:px-2 lg:px-4 " +
                   "underline-offset-4 decoration-2 hover:text-accent hover:underline " +
                   "focus-visible:text-accent focus-visible:underline " +
                   (active ? "border-ink-muted " : "border-transparent ") +

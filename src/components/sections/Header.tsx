@@ -21,7 +21,7 @@ export function Header() {
           <Link
             href="/"
             className={
-              "inline-block origin-left text-lead-mobile text-ink md:text-heading motion-safe:transition-transform " +
+              "inline-flex min-h-6 items-center origin-left text-lead-mobile text-ink md:text-heading motion-safe:transition-transform " +
               "hover:scale-110 hover:text-accent focus-visible:scale-110 focus-visible:text-accent " +
               "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
             }
