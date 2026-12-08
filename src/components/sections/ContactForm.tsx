@@ -32,10 +32,12 @@ function goToField(event: MouseEvent<HTMLAnchorElement>, id: string) {
 type ContactFormProps = {
   /** Після успішного надсилання перевести фокус на повідомлення. */
   focusOnSuccess?: boolean;
+  /** Рядок про строк відповіді під кнопкою. */
+  showNote?: boolean;
 };
 
 /** Форма заявки: секція «Контакти» головної й сторінка `/contacts`. */
-export function ContactForm({ focusOnSuccess = false }: ContactFormProps) {
+export function ContactForm({ focusOnSuccess = false, showNote = true }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submit, { status: "idle" });
   const summaryRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -172,7 +174,7 @@ export function ContactForm({ focusOnSuccess = false }: ContactFormProps) {
                   {pending ? texts.submitting : texts.submit}
                 </Button>
               </div>
-              <p className="text-caption text-ink-muted">{texts.note}</p>
+              {showNote && <p className="text-caption text-ink-muted">{texts.note}</p>}
             </div>
           </form>
         </>
