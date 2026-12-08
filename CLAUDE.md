@@ -29,6 +29,8 @@
 - `ink-muted`: приглушений текст, межа поля форми (`text-ink-muted`, `border-ink-muted`).
 - `danger`: помилка, текст і межа поля (`text-danger`, `border-danger`).
 
+Окремо в блоці `@theme static` є кольори картинок із `assets/`: `glow` (рожеві кола), `shade-light`, `shade-dark` (коло за портретом), `brand-telegram`, `brand-telegram-light`, `brand-linkedin`, `brand-behance`, `brand-behance-bright`, `brand-behance-deep`, `on-brand` (соцмережі). Класів із ними в коді не пишемо. SVG не читають змінні, тому значення є й у файлах: змінюючи токен, онови SVG.
+
 ## Типографіка
 
 - Шрифт `--font-sans`: Unbounded (`latin`, `cyrillic`), підключений у `app/fonts.ts`.
@@ -46,6 +48,8 @@
   - `text-display-mobile` (32 px, 800): заголовок героя на телефоні.
   - `text-lead-mobile` (14 px, 600): лід та ім'я-логотип на телефоні; номери кроків і підписи «Процес роботи» до 1279 px.
   - `text-micro` (10 px): етапи роботи поруч із портретом на телефоні.
+
+- Окрема жирність — тільки `font-light` (розділювач «•» у стрічці етапів), тінь — тільки `drop-shadow-lg` з кольором `drop-shadow-ink/20`. Інші стандартні жирності й тіні Tailwind скинуто.
 
 ## Відступи, радіуси й пропорції
 
@@ -76,7 +80,7 @@
 - `Button`: `variant` (`primary` на `accent`; `secondary` із заливкою `canvas` і межею `line`; `tinted` із заливкою `surface` і межею `line`, для шапки), `size` (`md`, `lg`), `icon` (`none`, `arrow`), `iconOnly` (кнопка лише з іконкою, потрібен `aria-label`), `href` (стає `next/link`; `disabled`, `type`, `onClick` тоді не діють), `disabled`, `disabledReason`. Вимкнена через `aria-disabled`, пояснення під нею зв'язане через `aria-describedby`.
 - `FormField`: поле з підписом над ним. `label` (обов'язковий), `multiline` (багаторядкове `textarea` для повідомлення, `rows` за замовчуванням 5; на сенсорному екрані не розтягується), `id` (власний, для посилань `href="#id"` зі зведення помилок; без нього створюється сам), `error`, `errorMessage` (текст і іконка `danger` під полем, межа `danger`; перед текстом візуально прихований префікс «Помилка:», у сам текст його не пиши), `disabled` (нативний), решта атрибутів `input` або `textarea`, зокрема `autoComplete`. Помилка зв'язана через `aria-invalid` і `aria-describedby`.
 - `WorkCard`: картка роботи, уся клікабельна. `title`, `description`, `cover` (імпорт з `assets/`), `coverAlt`, `href`. При hover і Tab росте на 16 px по ширині (`-m-2`), навколо потрібно 8 px вільного місця.
-- `Navigation` (клієнтський): `items` (`{ label, href }`, за замовчуванням Роботи `/#cases`, Про мене `/about`, Контакти `/contacts`), `activeHref` (межа `ink-muted`, `aria-current="page"`), `menuLabel`. Hover і Tab: текст `accent` з підкресленням. Між `md` і `lg` пункти стоять ближче (16 px між текстами замість 32). Менше `md` меню згортається в кнопку-бургер з іконкою `assets/icon-square-menu.svg` (`Button` `secondary` `iconOnly` без власної рамки, `menuLabel` стає `aria-label`), закривається клавішею Escape.
+- `Navigation` (клієнтський): `items` (`{ label, href }`, за замовчуванням Роботи `/#cases`, Про мене `/about`, Контакти `/contacts`), `activeHref` (межа `ink-muted`, `aria-current="page"`), `menuLabel`. Hover і Tab: текст `accent` з підкресленням. Між `md` і `lg` пункти стоять ближче (16 px між текстами замість 32). Менше `md` меню згортається в кнопку-бургер з іконкою `assets/icon-square-menu.svg` (`Button` `secondary` `iconOnly` без власної рамки, `menuLabel` стає `aria-label`), закривається клавішею Escape. Менше `md` кнопка меню 44×44 px, пункти відкритого меню заввишки щонайменше 44 px.
 - `Accordion` (клієнтський): список питань, відповідь відкривається натисканням. `items` (`{ question, answer }`, питання не повторюються), `defaultOpenIndex` (відкритий спочатку, з нуля; без нього всі закриті), `disabled`, `disabledReason`. Пункти відкриваються незалежно. Кожне питання — кнопка в `h3` з `aria-expanded`, тому став акордеон під заголовком `h2`. Вимкнений через `aria-disabled`.
 
 Імпорт: `import { Button } from "@/components/Button"`.
@@ -112,7 +116,7 @@
 
 - План сайту: `План сайту-портфоліо UI-дизайнера чернетка.md` (у корені проєкту).
 - Опис головної сторінки (секції, id, зміст, поведінка на 375–1440 px, компоненти): `docs/homepage.md`. Читай перед версткою секцій головної, після змін оновлюй.
-- Опис сторінки «Контакти» (`/contacts`): `docs/contacts.md`. Читай перед версткою цієї сторінки, після змін оновлюй.
+- Опис сторінки «Контакти» (`/contacts`): `docs/contact.md`. Читай перед версткою цієї сторінки, після змін оновлюй.
 - Опис сторінки «Про мене» (`/about`): `docs/about.md`. Читай перед версткою цієї сторінки, після змін оновлюй.
 - Спільне для всіх сторінок (обгортка, навігація, футер): `docs/layout.md`. Читай перед змінами шапки, футера чи `app/layout.tsx`, після змін оновлюй.
 - Поведінка секцій на 375–1920 px і правила для нових секцій: `Таблиця поведінки секцій.md` (у корені проєкту). Читай перед версткою нової секції чи елемента, після змін в адаптиві оновлюй.
