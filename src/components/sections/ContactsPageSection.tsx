@@ -10,7 +10,7 @@ import { behance, linkedin, telegram } from "./SocialLinks";
 const invitation = "Залиште заявку, і я зв'яжуся з вами протягом одного робочого дня.";
 
 // Адреси каналів ті самі, що в іконок героя й футера; тут вони показані текстом.
-// short — короткий підпис-дія на картці; повна адреса видна лише від md, бо на телефоні не вміщається.
+// short — короткий підпис-дія на картці; повна адреса видна від md, а пошта — на всіх ширинах.
 const channels = [
   { label: "Пошта", href: `mailto:${texts.failureEmail}`, text: texts.failureEmail, short: "Написати" },
   { label: telegram.label, href: telegram.href, text: "@OlaStetsukh", short: "Написати" },
@@ -55,8 +55,15 @@ export function ContactsPageSection() {
                     className="group relative flex h-full min-h-44 flex-col md:min-h-36 items-center justify-center gap-3 py-8 pr-2 pl-6 text-center md:pr-4 md:pl-8 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
                   >
                     <NotebookSheet />
-                    <span className="relative text-lead-mobile group-hover:text-accent md:text-heading">{label}</span>
-                    <span className="relative hidden max-w-full text-caption text-ink-muted wrap-anywhere md:block">
+                    {/* На телефоні назву пошти опущено, щоб її не накривала кнопка копіювання. */}
+                    <span
+                      className={`relative text-lead-mobile group-hover:text-accent md:text-heading ${external ? "" : "max-md:mt-6"}`}
+                    >
+                      {label}
+                    </span>
+                    <span
+                      className={`relative max-w-full text-caption text-ink-muted wrap-anywhere ${external ? "hidden md:block" : ""}`}
+                    >
                       {/* Переносимо адресу після @, / і дефіса, а не посеред слова. */}
                       {text.split(/(?<=[@/-])/).map((part) => (
                         <Fragment key={part}>
