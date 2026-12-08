@@ -3,12 +3,12 @@ import { StickyHeader } from "@/app/StickyHeader";
 import { Button } from "@/components/Button";
 import { Navigation } from "@/components/Navigation";
 
-// Пункти меню ведуть на якорі секцій головної: окремих сторінок ще немає.
+// «Контакти» веде на окрему сторінку, решта пунктів — на якорі секцій головної.
 // Адреси починаються з «/», щоб посилання працювали з будь-якої сторінки.
 const navItems = [
   { label: "Роботи", href: "/#cases" },
   { label: "Про мене", href: "/#about" },
-  { label: "Контакти", href: "/#contacts" },
+  { label: "Контакти", href: "/contacts" },
 ];
 
 /** Секція 0, навігація: закріплена шапка з логотипом, меню й кнопкою. */

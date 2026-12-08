@@ -7,6 +7,8 @@ type SectionShellProps = {
   title: string;
   /** Рівень заголовка: `h1`, якщо це головний заголовок окремої сторінки. */
   titleAs?: "h1" | "h2";
+  /** Елемент праворуч від заголовка в одному ряду з ним (ряд від md). */
+  titleAside?: ReactNode;
   /** Додаткові класи зовнішнього елемента. */
   className?: string;
   /** Класи розміру заголовка. */
@@ -28,6 +30,7 @@ export function SectionShell({
   id,
   title,
   titleAs: Title = "h2",
+  titleAside,
   className = "",
   titleClassName = "text-heading",
   spacingClassName = "pt-section",
@@ -35,6 +38,11 @@ export function SectionShell({
   children,
 }: SectionShellProps) {
   const titleId = `${id}-title`;
+  const heading = (
+    <Title id={titleId} className={`text-center md:text-left ${titleClassName}`}>
+      {title}
+    </Title>
+  );
 
   return (
     <section
@@ -50,9 +58,14 @@ export function SectionShell({
       )}
       <div className="lg:px-8">
         <div className="mx-auto w-full max-w-page">
-          <Title id={titleId} className={`text-center md:text-left ${titleClassName}`}>
-            {title}
-          </Title>
+          {titleAside ? (
+            <div className="md:flex md:items-center md:justify-between md:gap-8">
+              {heading}
+              {titleAside}
+            </div>
+          ) : (
+            heading
+          )}
           {children}
         </div>
       </div>

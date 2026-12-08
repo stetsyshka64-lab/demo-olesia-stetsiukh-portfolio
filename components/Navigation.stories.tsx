@@ -15,7 +15,7 @@ const meta = {
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
-| \`items\` | список пунктів \`{ label, href }\` | Роботи (\`/#cases\`), Про мене (\`/#about\`), Контакти (\`/#contacts\`) |
+| \`items\` | список пунктів \`{ label, href }\` | Роботи (\`/#cases\`), Про мене (\`/#about\`), Контакти (\`/contacts\`) |
 | \`activeHref\` | адреса активного пункту | немає |
 | \`menuLabel\` | доступна назва кнопки-бургера (\`aria-label\`) | «Меню» |
 
@@ -55,9 +55,9 @@ import { Navigation } from "@/components/Navigation";
 <Navigation
   items={[
     { label: "Роботи", href: "/#cases" },
-    { label: "Контакти", href: "/#contacts" },
+    { label: "Контакти", href: "/contacts" },
   ]}
-  activeHref="/#contacts"
+  activeHref="/contacts"
 />
 \`\`\`
 `,
@@ -67,7 +67,7 @@ import { Navigation } from "@/components/Navigation";
   argTypes: {
     activeHref: {
       control: "select",
-      options: [undefined, "/#cases", "/#about", "/#contacts"],
+      options: [undefined, "/#cases", "/#about", "/contacts"],
     },
     menuLabel: { control: "text" },
     items: { control: false },

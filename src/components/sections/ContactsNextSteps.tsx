@@ -2,6 +2,7 @@ import Image from "next/image";
 import step1 from "@/assets/contacts-step-01-3d.png";
 import step2 from "@/assets/contacts-step-02-3d.png";
 import step3 from "@/assets/contacts-step-03-3d.png";
+import { ContactsCircle } from "./ContactsCircle";
 import { SectionShell } from "./SectionShell";
 
 const steps = [
@@ -19,6 +20,7 @@ export function ContactsNextSteps() {
     <SectionShell
       id="next-steps"
       title="Після того, як прийде ваш лист"
+      decor={<ContactsCircle className="-left-1/3 md:-left-1/4" />}
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
     >
       <div className="pt-8">

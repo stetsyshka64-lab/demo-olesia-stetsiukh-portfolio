@@ -1,21 +1,27 @@
+import { Fragment } from "react";
+import { ContactsCircle } from "./ContactsCircle";
 import { ContactForm } from "./ContactForm";
 import { texts } from "./contactShared";
+import { CopyEmailButton } from "./CopyEmailButton";
+import { NotebookSheet } from "./NotebookSheet";
 import { SectionShell } from "./SectionShell";
 import { behance, linkedin, telegram } from "./SocialLinks";
 
 const invitation = "Залиште заявку, і я зв'яжуся з вами протягом одного робочого дня.";
 
 // Адреси каналів ті самі, що в іконок героя й футера; тут вони показані текстом.
+// short — короткий підпис-дія на картці; повна адреса видна лише від md, бо на телефоні не вміщається.
 const channels = [
-  { label: "Пошта", href: `mailto:${texts.failureEmail}`, text: texts.failureEmail },
-  { label: telegram.label, href: telegram.href, text: "@OlaStetsukh" },
-  { label: behance.label, href: behance.href, text: "behance.net/970dfa27" },
-  { label: linkedin.label, href: linkedin.href, text: "linkedin.com/in/olesia-stetsiukh-aa0279408" },
+  { label: "Пошта", href: `mailto:${texts.failureEmail}`, text: texts.failureEmail, short: "Написати" },
+  { label: telegram.label, href: telegram.href, text: "@OlaStetsukh", short: "Написати" },
+  { label: behance.label, href: behance.href, text: "behance.net/970dfa27", short: "Відкрити профіль" },
+  { label: linkedin.label, href: linkedin.href, text: "linkedin.com/in/olesia-stetsiukh-aa0279408", short: "Відкрити профіль" },
 ];
 
 /**
  * Секція сторінки «Контакти» (docs/contacts.md): заголовок, канали зв'язку, запрошення й форма.
- * Від lg дві колонки: ліворуч канали, праворуч запрошення над формою. До lg усе одним стовпчиком.
+ * Від lg дві колонки: ліворуч чотири картки-листки на всю висоту форми, праворуч запрошення над формою.
+ * До lg усе одним стовпчиком; картки на всіх ширинах по дві в ряд.
  */
 export function ContactsPageSection() {
   return (
@@ -26,28 +32,42 @@ export function ContactsPageSection() {
       titleAs="h1"
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
       spacingClassName="pt-2 md:pt-4"
+      decor={<ContactsCircle className="left-1/2 -translate-y-1/4" />}
     >
       <div className="grid grid-cols-1 gap-8 pt-8 lg:grid-cols-2">
         <div className="min-w-0">
-          <ul className="border-t border-line-subtle">
-            {channels.map(({ label, href, text }) => {
+          {/* h-full і auto-rows-fr: листки ділять між собою всю висоту колонки з формою. */}
+          <ul className="group/cards grid grid-cols-2 gap-4 lg:h-full lg:auto-rows-fr">
+            {channels.map(({ label, href, text, short }) => {
               // Пошта відкриває поштову програму, решта — нову вкладку.
               const external = !href.startsWith("mailto:");
 
               return (
                 <li
                   key={label}
-                  className="flex flex-col items-center gap-2 border-b border-line-subtle py-3 md:flex-row md:justify-between md:gap-4"
+                  className="relative min-w-0 motion-safe:transition motion-safe:group-has-hover/cards:scale-85 motion-safe:group-has-focus-visible/cards:scale-85 motion-safe:hover:z-10 motion-safe:hover:scale-108! motion-safe:hover:-rotate-2 motion-safe:has-focus-visible:z-10 motion-safe:has-focus-visible:scale-108!"
                 >
-                  <span className="text-caption text-ink-muted">{label}</span>
+                  {/* Уся картка — посилання. */}
                   <a
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className="min-w-0 text-center text-caption underline outline-offset-2 wrap-anywhere hover:text-accent focus-visible:outline-2 focus-visible:outline-ink md:text-right"
+                    className="group relative flex h-full min-h-44 flex-col md:min-h-36 items-center justify-center gap-3 py-8 pr-2 pl-6 text-center md:pr-4 md:pl-8 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
                   >
-                    {text}
+                    <NotebookSheet />
+                    <span className="relative text-lead-mobile group-hover:text-accent md:text-heading">{label}</span>
+                    <span className="relative hidden max-w-full text-caption text-ink-muted wrap-anywhere md:block">
+                      {/* Переносимо адресу після @, / і дефіса, а не посеред слова. */}
+                      {text.split(/(?<=[@/-])/).map((part) => (
+                        <Fragment key={part}>
+                          {part}
+                          <wbr />
+                        </Fragment>
+                      ))}
+                    </span>
+                    <span className="relative text-caption underline group-hover:text-accent">{short}</span>
                   </a>
+                  {!external && <CopyEmailButton email={text} />}
                 </li>
               );
             })}
