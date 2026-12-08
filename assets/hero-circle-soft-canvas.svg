@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="910" height="910" viewBox="0 0 910 910" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#blur)">
+<circle cx="455" cy="455" r="425" fill="#FAF8F8"/>
+</g>
+<defs>
+<filter id="blur" x="0" y="0" width="910" height="910" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="15"/>
+</filter>
+</defs>
+</svg>

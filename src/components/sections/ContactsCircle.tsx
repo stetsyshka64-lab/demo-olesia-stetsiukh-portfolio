@@ -2,8 +2,8 @@ import Image from "next/image";
 import softCircle from "@/assets/hero-circle-soft.svg";
 
 /**
- * Велике рожеве коло-декор сторінки «Контакти», те саме, що на головній.
- * Передається в проп decor у SectionShell; className задає бік і зсув (частки сторінки й кола).
+ * Велике рожеве коло-декор сторінок «Контакти» і «Про мене», те саме, що на головній.
+ * Передається в проп decor у SectionShell (у AboutIntro — у такий самий шар); className задає бік і зсув (частки сторінки й кола).
  */
 export function ContactsCircle({ className }: { className: string }) {
   return (

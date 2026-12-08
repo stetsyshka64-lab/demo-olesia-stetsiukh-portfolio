@@ -1,5 +1,6 @@
 import Image from "next/image";
 import portrait from "@/assets/about-portrait.jpg";
+import { ContactsCircle } from "./ContactsCircle";
 import { NotebookSheet } from "./NotebookSheet";
 
 /**
@@ -9,7 +10,10 @@ import { NotebookSheet } from "./NotebookSheet";
  */
 export function AboutIntro() {
   return (
-    <section id="intro" aria-labelledby="intro-title" className="px-4 pt-2 md:px-8 md:pt-4">
+    <section id="intro" aria-labelledby="intro-title" className="relative px-4 pt-2 md:px-8 md:pt-4">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10">
+        <ContactsCircle className="-left-1/3 -translate-y-1/4 md:-left-1/4" />
+      </div>
       <div className="lg:px-8">
         <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-6 text-center md:grid-cols-2 md:gap-x-8 md:text-left">
           <div className="flex flex-col gap-4 md:self-end">

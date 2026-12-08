@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { ContactsCircle } from "./ContactsCircle";
 import { SectionShell } from "./SectionShell";
 
 /**
@@ -10,6 +11,7 @@ export function AboutCta() {
     <SectionShell
       id="cta"
       title="Маєте ідею сайту чи застосунку?"
+      decor={<ContactsCircle className="left-1/2" />}
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
     >
       <div className="flex flex-col items-center gap-8 pt-8 text-center md:items-start md:text-left">
