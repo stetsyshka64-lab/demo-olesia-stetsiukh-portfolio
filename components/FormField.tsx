@@ -26,7 +26,10 @@ const base =
   "w-full border bg-canvas px-4 py-3 text-body text-ink rounded-control " +
   "placeholder:text-ink-muted outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
 
-const normal = "border-ink-muted hover:border-ink";
+// На сенсорному екрані ручку розтягування легко зачепити під час прокрутки: вимикаємо її.
+const touchFixed = "pointer-coarse:resize-none";
+
+const normal ="border-ink-muted hover:border-ink";
 const invalid = "border-danger hover:border-danger";
 const inactive = "border-line-subtle bg-surface text-ink-muted cursor-not-allowed";
 
@@ -53,7 +56,12 @@ export function FormField({
     disabled,
     "aria-invalid": showError || undefined,
     "aria-describedby": showError && errorMessage ? errorId : rest["aria-describedby"],
-    className: [base, disabled ? inactive : showError ? invalid : normal, className]
+    className: [
+      base,
+      multiline && touchFixed,
+      disabled ? inactive : showError ? invalid : normal,
+      className,
+    ]
       .filter(Boolean)
       .join(" "),
   };
