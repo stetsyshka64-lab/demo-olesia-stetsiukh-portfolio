@@ -114,10 +114,11 @@
 
 ## CMS Keystatic
 
-- Режим локальний (`storage: local`), до GitHub підключимо пізніше. Адмінка: `/keystatic` на `npm run dev`, англійською.
+- Режим залежить від запуску. На живому сайті (production-збірка) — GitHub (`storage: github`, репозиторій `stetsyshka64-lab/demo-olesia-stetsiukh-portfolio`): кожне збереження в адмінці — коміт прямо в `main`, гілок в адмінці не створюємо. Перед локальною роботою роби `git pull`. Локально за замовчуванням режим локальний (`storage: local`); GitHub-режим локально вмикає `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` при окремому запуску dev. Адмінка: `/keystatic`, англійською.
+- Змінні GitHub-режиму: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (остання потрапляє в код під час збірки: після зміни потрібен новий деплой). Без них збірка проходить, а API адмінки відповідає помилкою.
 - Конфіг: `keystatic.config.tsx` у корені. Колекція `work` (кейси): title+slug, year, role (необов'язкове), tags, description, content (`fields.markdoc`), cover, coverAlt, ogImage, order, draft (такий порядок: спершу те, що заповнюється для кожного кейсу, потім картинки, наприкінці порядок і чернетка; підписи й підказки англійською, з форматом і прикладом); `entryLayout: "content"` (документ по центру, решта полів збоку). Адресу (slug) вписують вручну, перевірка `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
 - Кейси: `content/work/<slug>/index.mdoc`. Картинки кейсів: `public/images/work/<slug>/` (теку зі slug Keystatic додає сам, `{slug}` у шляху не пишемо). Це виняток із правила про картинки лише в `assets/`.
-- Кореневі layout розділені через route groups: сайт `app/(site)/layout.tsx` (шапка, футер, фон, шрифт), адмінка `app/(admin)/layout.tsx` (чистий `<html>`, без стилів сайту). Адреси сторінок сайту не змінились. API адмінки: `app/api/keystatic/[...params]/route.ts`.
+- Кореневі layout розділені через route groups: сайт `app/(site)/layout.tsx` (шапка, футер, фон, шрифт), адмінка `app/(admin)/layout.tsx` (чистий `<html>`, без стилів сайту). Адреси сторінок сайту не змінились. API адмінки: `app/api/keystatic/[...params]/route.ts` (обробник створюється під час запиту, щоб збірка проходила без змінних).
 - Якщо `next build` скаржиться на старі шляхи `app/page.js`, очисти `.next`.
 
 ## Сторінки робіт

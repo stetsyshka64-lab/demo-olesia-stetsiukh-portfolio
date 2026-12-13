@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keystatic під час входу через GitHub переходить з localhost на 127.0.0.1:
+  // без цього dev-сервер блокує запити з такої адреси.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // Storybook лежить у public/storybook і підключає файли відносними шляхами,

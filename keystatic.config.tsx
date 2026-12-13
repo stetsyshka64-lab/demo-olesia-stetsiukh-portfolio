@@ -5,9 +5,16 @@ import { collection, config, fields } from "@keystatic/core";
 const imageDirectory = "public/images/work";
 const imagePublicPath = "/images/work/";
 
+// На живому сайті (production-збірка) адмінка пише прямо в репозиторій на GitHub,
+// локально за замовчуванням — у файли проєкту. NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає
+// GitHub-режим і локально: це потрібно, щоб створити GitHub App з локальної адмінки.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  // Поки що локально: зміни пишуться у файли проєкту. До GitHub підключимо пізніше.
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: "stetsyshka64-lab/demo-olesia-stetsiukh-portfolio" }
+    : { kind: "local" },
   locale: "en-US",
   ui: {
     brand: { name: "Portfolio" },
