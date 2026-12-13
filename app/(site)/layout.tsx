@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { Footer } from "@/src/components/sections/Footer";
 import { Header } from "@/src/components/sections/Header";
+import { pageMetadata, SITE_TITLE, SITE_URL } from "@/src/content/seo";
 import { unbounded } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Олеся Стецюх — UI/UX-дизайнерка",
-  description: "Портфоліо UI/UX-дизайнерки: від ідеї до готових екранів у Figma.",
+  metadataBase: new URL(SITE_URL),
+  // Значення за замовчуванням для всього сайту, зокрема спільна картинка для шерингу.
+  ...pageMetadata({
+    title: SITE_TITLE,
+    description: "Портфоліо UI/UX-дизайнерки: від ідеї до готових екранів у Figma.",
+  }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

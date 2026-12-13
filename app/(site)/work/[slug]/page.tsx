@@ -4,6 +4,7 @@ import { Button } from "@/components/Button";
 import { CaseContent } from "@/src/components/sections/CaseContent";
 import { SectionShell } from "@/src/components/sections/SectionShell";
 import { WorkGrid } from "@/src/components/sections/WorkGrid";
+import { pageMetadata } from "@/src/content/seo";
 import { getPublishedWorks, getWorkContent } from "@/src/content/work";
 
 // Адреса кейсу відома лише з URL, тому сторінка не має оболонки для миттєвого переходу.
@@ -20,14 +21,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const work = (await getPublishedWorks()).find((item) => item.slug === slug);
-  if (!work) return { title: "Сторінку не знайдено — Олеся Стецюх" };
+  if (!work) {
+    return pageMetadata({ title: "Сторінку не знайдено — Олеся Стецюх", description: "Такої сторінки немає." });
+  }
 
-  const title = `${work.title} — Олеся Стецюх`;
-  return {
-    title,
+  const { ogImage } = work;
+  return pageMetadata({
+    title: `${work.title} — Олеся Стецюх`,
     description: work.description,
-    openGraph: { title, description: work.description, images: work.ogImage ? [work.ogImage.src] : undefined },
-  };
+    image: ogImage ? { url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: work.title } : undefined,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

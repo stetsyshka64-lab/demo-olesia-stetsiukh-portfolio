@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { SectionShell } from "@/src/components/sections/SectionShell";
 import { WorkGrid } from "@/src/components/sections/WorkGrid";
+import { pageMetadata } from "@/src/content/seo";
 import { getPublishedWorks } from "@/src/content/work";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Роботи — Олеся Стецюх",
   description: "Кейси UI/UX-дизайнерки Олесі Стецюх.",
-};
+});
 
 export default async function WorkPage() {
   const works = await getPublishedWorks();
