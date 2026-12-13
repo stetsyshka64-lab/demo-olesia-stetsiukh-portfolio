@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/src/components/sections/Footer";
 import { Header } from "@/src/components/sections/Header";
+import { PreviewBanner } from "@/src/components/sections/PreviewBanner";
 import { pageMetadata, SITE_TITLE, SITE_URL } from "@/src/content/seo";
 import { unbounded } from "../fonts";
 import "../globals.css";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           {children}
           <Footer />
+          <PreviewBanner />
         </div>
       </body>
     </html>

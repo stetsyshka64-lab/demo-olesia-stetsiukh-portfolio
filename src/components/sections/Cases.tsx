@@ -1,11 +1,11 @@
 import { Button } from "@/components/Button";
-import { getPublishedWorks } from "@/src/content/work";
+import { getWorks } from "@/src/content/work";
 import { SectionShell } from "./SectionShell";
 import { WorkGrid } from "./WorkGrid";
 
-/** Секція 4 «Роботи»: перші три опубліковані кейси за полем порядку й кнопка на /work. */
+/** Секція 4 «Роботи»: перші три кейси (опубліковані; у превʼю й чернетки) за полем порядку й кнопка на /work. */
 export async function Cases() {
-  const works = (await getPublishedWorks()).slice(0, 3);
+  const works = (await getWorks()).slice(0, 3);
 
   return (
     <SectionShell id="cases" title="Роботи" titleClassName="text-title-mobile md:text-title-tablet lg:text-title">

@@ -11,9 +11,11 @@ const imagePublicPath = "/images/work/";
 const useGitHub =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
+export const GITHUB_REPO = "stetsyshka64-lab/demo-olesia-stetsiukh-portfolio";
+
 export default config({
   storage: useGitHub
-    ? { kind: "github", repo: "stetsyshka64-lab/demo-olesia-stetsiukh-portfolio" }
+    ? { kind: "github", repo: GITHUB_REPO }
     : { kind: "local" },
   locale: "en-US",
   ui: {
@@ -27,6 +29,8 @@ export default config({
       format: { contentField: "content" },
       // Документ по центру, решта полів збоку.
       entryLayout: "content",
+      // Посилання «Preview» в адмінці: відкриває кейс на сайті в режимі превʼю, чернетку теж.
+      previewUrl: "/api/preview?slug={slug}",
       columns: ["title", "order", "draft"],
       // Порядок полів: те, що заповнюється для кожного кейсу, потім картинки, порядок і чернетка.
       schema: {

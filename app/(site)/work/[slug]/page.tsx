@@ -5,7 +5,7 @@ import { CaseContent } from "@/src/components/sections/CaseContent";
 import { SectionShell } from "@/src/components/sections/SectionShell";
 import { WorkGrid } from "@/src/components/sections/WorkGrid";
 import { pageMetadata } from "@/src/content/seo";
-import { getPublishedWorks, getWorkContent } from "@/src/content/work";
+import { getPublishedWorks, getWorkContent, getWorks } from "@/src/content/work";
 
 // Адреса кейсу відома лише з URL, тому сторінка не має оболонки для миттєвого переходу.
 // Без Suspense невідома адреса й чернетка віддають справжній статус 404.
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const work = (await getPublishedWorks()).find((item) => item.slug === slug);
+  const work = (await getWorks()).find((item) => item.slug === slug);
   if (!work) {
     return pageMetadata({ title: "Сторінку не знайдено — Олеся Стецюх", description: "Такої сторінки немає." });
   }
@@ -35,10 +35,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const works = await getPublishedWorks();
+  const works = await getWorks();
   const work = works.find((item) => item.slug === slug);
   const content = work ? await getWorkContent(slug) : null;
-  // Чернетки в списку немає, тому й за прямою адресою вона не відкривається.
+  // Поза превʼю чернетки в списку немає, тому й за прямою адресою вона не відкривається.
   if (!work) notFound();
 
   const meta = [work.role, work.year].filter(Boolean).join(" · ");

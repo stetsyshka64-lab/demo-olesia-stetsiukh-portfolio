@@ -26,6 +26,7 @@ const meta = {
 | \`tags\` | масив тегів | порожній |
 | \`titleAs\` | \`h2\`, \`h3\` | \`h3\` |
 | \`coverLoading\` | \`eager\` для першого екрана, \`lazy\` | \`lazy\` |
+| \`coverUnoptimized\` | обкладинка без оптимізації (превʼю чернеток) | \`false\` |
 
 ### Варіанти і стани
 
@@ -79,6 +80,7 @@ import { WorkCard } from "@/components/WorkCard";
     tags: { control: "object" },
     titleAs: { control: "inline-radio", options: ["h2", "h3"] },
     coverLoading: { control: false },
+    coverUnoptimized: { control: false },
     cover: { control: false },
   },
   args: {

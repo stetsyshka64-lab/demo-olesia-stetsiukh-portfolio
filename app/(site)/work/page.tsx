@@ -1,7 +1,7 @@
 import { SectionShell } from "@/src/components/sections/SectionShell";
 import { WorkGrid } from "@/src/components/sections/WorkGrid";
 import { pageMetadata } from "@/src/content/seo";
-import { getPublishedWorks } from "@/src/content/work";
+import { getWorks } from "@/src/content/work";
 
 export const metadata = pageMetadata({
   title: "Роботи — Олеся Стецюх",
@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function WorkPage() {
-  const works = await getPublishedWorks();
+  const works = await getWorks();
 
   return (
     <main>

@@ -25,6 +25,8 @@ export type WorkCardProps = {
   titleAs?: "h2" | "h3";
   /** `eager` для обкладинки на першому екрані. */
   coverLoading?: "eager" | "lazy";
+  /** Обкладинка без оптимізації `next/image`: для превʼю чернеток, де картинка доступна лише з cookie. */
+  coverUnoptimized?: boolean;
 };
 
 /**
@@ -41,6 +43,7 @@ export function WorkCard({
   tags = [],
   titleAs: Title = "h3",
   coverLoading = "lazy",
+  coverUnoptimized = false,
 }: WorkCardProps) {
   const meta = [role, year].filter(Boolean).join(" · ");
 
@@ -62,6 +65,7 @@ export function WorkCard({
             src={cover}
             alt={coverAlt}
             loading={coverLoading}
+            unoptimized={coverUnoptimized}
             sizes="(min-width: 768px) 33vw, 100vw"
             className="absolute inset-0 size-full object-cover"
           />

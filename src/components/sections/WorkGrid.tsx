@@ -26,6 +26,7 @@ export function WorkGrid({ works, titleAs = "h3", eagerFirst = false }: WorkGrid
             description={work.description}
             cover={work.cover ?? undefined}
             coverAlt={work.coverAlt}
+            coverUnoptimized={work.cover?.unoptimized}
             coverLoading={eagerFirst && index < 3 ? "eager" : "lazy"}
           />
         </li>
