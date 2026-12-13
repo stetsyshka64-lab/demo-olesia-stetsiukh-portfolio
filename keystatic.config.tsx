@@ -21,18 +21,19 @@ export default config({
       // Документ по центру, решта полів збоку.
       entryLayout: "content",
       columns: ["title", "order", "draft"],
+      // Порядок полів: те, що заповнюється для кожного кейсу, потім картинки, порядок і чернетка.
       schema: {
         title: fields.slug({
           name: {
-            label: "Title",
+            label: "Project title",
             description:
-              "The heading of the case card and of the case page. For example: Food delivery app: order redesign.",
+              "The name of the project, shown on the card and at the top of the case page. Plain text, e.g. Food delivery app redesign.",
             validation: { isRequired: true },
           },
           slug: {
-            label: "Page address (slug)",
+            label: "Page address",
             description:
-              "The end of the page link: /work/your-address. Type it yourself, using only lowercase Latin letters, numbers and hyphens, e.g. food-delivery-redesign. Changing it later changes the link.",
+              "The end of the page link. Lowercase Latin letters, numbers and hyphens only, e.g. food-delivery-redesign. Type it yourself. Changing it later breaks old links.",
             // Не підставляємо адресу з назви: її вписують вручну.
             generate: () => "",
             validation: {
@@ -47,68 +48,67 @@ export default config({
         }),
         year: fields.integer({
           label: "Year",
-          description: "The year the project was done, e.g. 2026.",
+          description: "The year you did the project. Four digits, e.g. 2026.",
           validation: { isRequired: true, min: 2000, max: 2100 },
         }),
         role: fields.text({
-          label: "Role",
-          description: "Your role in the project, e.g. UI/UX designer. Shown on the card and the case page.",
+          label: "Your role",
+          description: "Optional. What you did in the project, e.g. UI/UX designer.",
         }),
-        order: fields.integer({
-          label: "Order",
-          description:
-            "The place of the case in the list of works: 1 goes first. Every case needs its own number, do not repeat numbers.",
-          validation: { isRequired: true, min: 1 },
-        }),
-        tags: fields.array(fields.text({ label: "Tag" }), {
+        tags: fields.array(fields.text({ label: "Tag", description: "One or two words, e.g. Landing." }), {
           label: "Tags",
-          description:
-            "Platform and industry, shown as labels on the card, e.g. Mobile, E-commerce. Add each tag as a separate item.",
+          description: "Platform, industry or type of work. One tag per item, e.g. Mobile, E-commerce, Redesign.",
           itemLabel: (props) => props.value || "New tag",
         }),
         description: fields.text({
-          label: "Short description",
+          label: "Short summary",
           description:
-            "One or two sentences about the result. Shown on the card and used by search engines.",
+            "One or two full sentences about the task and the result, shown on the card, the case page and in search. E.g. Redesigned the checkout so ordering takes three steps instead of six.",
           multiline: true,
           validation: { isRequired: true },
-        }),
-        cover: fields.image({
-          label: "Cover image",
-          description: "The picture on the case card.",
-          directory: imageDirectory,
-          publicPath: imagePublicPath,
-          validation: { isRequired: true },
-        }),
-        coverAlt: fields.text({
-          label: "Cover image description (alt)",
-          description:
-            "Say in a few words what is in the picture. Read aloud by screen readers and shown if the picture does not load.",
-          validation: { isRequired: true },
-        }),
-        ogImage: fields.image({
-          label: "Sharing image (OG)",
-          description:
-            "The picture people see in a messenger when you share the link to this case.",
-          directory: imageDirectory,
-          publicPath: imagePublicPath,
-        }),
-        draft: fields.checkbox({
-          label: "Draft",
-          description:
-            "Turn on to hide the case from the site. Turn off when it is ready to be shown.",
-          defaultValue: false,
         }),
         content: fields.markdoc({
           label: "Case text",
           description:
-            "The main content of the case page: the task, process, solution, result. You can mix text and pictures.",
+            "The story of the project: task, process, solution, result. Use headings and pictures. Pictures: WebP, e.g. checkout-screens.webp.",
           options: {
             image: {
               directory: imageDirectory,
               publicPath: imagePublicPath,
             },
           },
+        }),
+        cover: fields.image({
+          label: "Cover image",
+          description:
+            "The picture on the case card. WebP, 4:3, e.g. 1600 × 1200 px. The edges are cropped if the shape differs.",
+          directory: imageDirectory,
+          publicPath: imagePublicPath,
+          validation: { isRequired: true },
+        }),
+        coverAlt: fields.text({
+          label: "Cover description",
+          description:
+            "What the cover shows, in a few words, for people who cannot see it. E.g. Three phone screens of a food delivery app.",
+          validation: { isRequired: true },
+        }),
+        ogImage: fields.image({
+          label: "Sharing image",
+          description:
+            "The preview shown when you send the case link in a messenger. JPG or PNG, 1200 × 630 px. If empty, the general site picture is used.",
+          directory: imageDirectory,
+          publicPath: imagePublicPath,
+        }),
+        order: fields.integer({
+          label: "Order in the list",
+          description: "A whole number, 1 goes first. Give each case its own number, e.g. 3.",
+          validation: { isRequired: true, min: 1 },
+        }),
+        draft: fields.checkbox({
+          label: "Draft",
+          description:
+            "Tick to hide the case from the site. Untick to publish it, e.g. when the text and cover are ready.",
+          defaultValue: false,
         }),
       },
     }),
