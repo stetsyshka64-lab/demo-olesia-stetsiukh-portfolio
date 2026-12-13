@@ -50,6 +50,10 @@ export default config({
           description: "The year the project was done, e.g. 2026.",
           validation: { isRequired: true, min: 2000, max: 2100 },
         }),
+        role: fields.text({
+          label: "Role",
+          description: "Your role in the project, e.g. UI/UX designer. Shown on the card and the case page.",
+        }),
         order: fields.integer({
           label: "Order",
           description:

@@ -6,18 +6,44 @@ export type WorkCardProps = {
   title: string;
   /** Короткий опис: одне-два речення. */
   description: string;
-  /** Обкладинка, імпортована з теки `assets`. */
-  cover: StaticImageData;
+  /**
+   * Обкладинка: імпорт із теки `assets` або `{ src, width, height }` картинки з `public`
+   * (обкладинки кейсів з адмінки). Без неї на місці картинки порожнє поле `surface`.
+   */
+  cover?: StaticImageData;
   /** Опис обкладинки для скрінрідера. Порожній рядок, якщо картинка суто декоративна. */
   coverAlt?: string;
   /** Адреса сторінки роботи. */
   href: string;
+  /** Роль у проєкті. */
+  role?: string;
+  /** Рік проєкту. */
+  year?: number;
+  /** Теги: платформа, галузь. */
+  tags?: string[];
+  /** Рівень заголовка: `h2`, якщо над карткою лише `h1` сторінки. */
+  titleAs?: "h2" | "h3";
+  /** `eager` для обкладинки на першому екрані. */
+  coverLoading?: "eager" | "lazy";
 };
 
 /**
- * Картка роботи: обкладинка, назва й короткий опис. Уся картка — одне посилання.
+ * Картка роботи: обкладинка, назва, роль і рік, теги, короткий опис. Уся картка — одне посилання.
  */
-export function WorkCard({ title, description, cover, coverAlt = "", href }: WorkCardProps) {
+export function WorkCard({
+  title,
+  description,
+  cover,
+  coverAlt = "",
+  href,
+  role,
+  year,
+  tags = [],
+  titleAs: Title = "h3",
+  coverLoading = "lazy",
+}: WorkCardProps) {
+  const meta = [role, year].filter(Boolean).join(" · ");
+
   return (
     <Link
       href={href}
@@ -29,18 +55,31 @@ export function WorkCard({ title, description, cover, coverAlt = "", href }: Wor
         "focus-visible:outline-2 focus-visible:outline-ink"
       }
     >
-      <div className="relative aspect-cover w-full">
-        <Image
-          src={cover}
-          alt={coverAlt}
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover"
-        />
+      {/* Поле 4:3 тримає картки рівними, картинка будь-яких пропорцій обрізається по центру */}
+      <div className="relative aspect-cover w-full overflow-hidden bg-surface">
+        {cover && (
+          <Image
+            src={cover}
+            alt={coverAlt}
+            loading={coverLoading}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="absolute inset-0 size-full object-cover"
+          />
+        )}
       </div>
-      <div className="flex flex-col gap-3 p-6">
-        <h3 className="text-heading">{title}</h3>
-        <p className="text-body text-ink-muted">{description}</p>
+      <div className="flex flex-col gap-3 p-6 md:p-4 lg:p-6">
+        <Title className="text-heading break-words hyphens-auto">{title}</Title>
+        {meta && <p className="text-caption text-ink-muted">{meta}</p>}
+        {tags.length > 0 && (
+          <ul aria-label="Теги" className="flex flex-wrap gap-2">
+            {tags.map((tag, index) => (
+              <li key={index} className="border border-line-subtle px-2 text-caption rounded-control">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-body break-words text-ink-muted">{description}</p>
       </div>
     </Link>
   );

@@ -39,8 +39,8 @@
   - `text-button` (14 px, 500): текст кнопок.
   - `text-body` (16 px): основний текст; великі літери через `uppercase`.
   - `text-lead` (18 px, 600): лід; підпис кроку «Процес роботи» від 1280 px.
-  - `text-heading` (20 px, 600): ім'я-логотип від 768 px, назва картки роботи, назва картки аудиторії до 1023 px, тимчасові заголовки секцій головної, ще не зверстаних.
-  - `text-title` (36 px, 700): заголовок секцій «Для кого я працюю», «Процес роботи», «Про мене» і «Контакти» від 1024 px, назва картки аудиторії від 1280 px.
+  - `text-heading` (20 px, 600): ім'я-логотип від 768 px, назва картки роботи, назва картки аудиторії до 1023 px, `h3` у тексті кейсу.
+  - `text-title` (36 px, 700): заголовок секцій «Для кого я працюю», «Процес роботи», «Роботи», «Про мене» і «Контакти» та `h1` сторінок «Роботи» й кейса від 1024 px, назва картки аудиторії від 1280 px.
   - `text-title-tablet` (32 px, 700): той самий заголовок від 768 px.
   - `text-title-mobile` (24 px, 700): той самий заголовок на телефоні; назва картки аудиторії від 1024 px.
   - `text-display` (64 px, 800): заголовок героя від 1280 px.
@@ -79,8 +79,8 @@
 
 - `Button`: `variant` (`primary` на `accent`; `secondary` із заливкою `canvas` і межею `line`; `tinted` із заливкою `surface` і межею `line`, для шапки), `size` (`md`, `lg`), `icon` (`none`, `arrow`), `iconOnly` (кнопка лише з іконкою, потрібен `aria-label`), `href` (стає `next/link`; `disabled`, `type`, `onClick` тоді не діють), `disabled`, `disabledReason`. Вимкнена через `aria-disabled`, пояснення під нею зв'язане через `aria-describedby`.
 - `FormField`: поле з підписом над ним. `label` (обов'язковий), `multiline` (багаторядкове `textarea` для повідомлення, `rows` за замовчуванням 5; на сенсорному екрані не розтягується), `id` (власний, для посилань `href="#id"` зі зведення помилок; без нього створюється сам), `error`, `errorMessage` (текст і іконка `danger` під полем, межа `danger`; перед текстом візуально прихований префікс «Помилка:», у сам текст його не пиши), `disabled` (нативний), решта атрибутів `input` або `textarea`, зокрема `autoComplete`. Помилка зв'язана через `aria-invalid` і `aria-describedby`.
-- `WorkCard`: картка роботи, уся клікабельна. `title`, `description`, `cover` (імпорт з `assets/`), `coverAlt`, `href`. При hover і Tab росте на 16 px по ширині (`-m-2`), навколо потрібно 8 px вільного місця.
-- `Navigation` (клієнтський): `items` (`{ label, href }`, за замовчуванням Роботи `/#cases`, Про мене `/about`, Контакти `/contacts`), `activeHref` (межа `ink-muted`, `aria-current="page"`), `menuLabel`. Hover і Tab: текст `accent` з підкресленням. Між `md` і `lg` пункти стоять ближче (16 px між текстами замість 32). Менше `md` меню згортається в кнопку-бургер з іконкою `assets/icon-square-menu.svg` (`Button` `secondary` `iconOnly` без власної рамки, `menuLabel` стає `aria-label`), закривається клавішею Escape. Менше `md` кнопка меню 44×44 px, пункти відкритого меню заввишки щонайменше 44 px.
+- `WorkCard`: картка роботи, уся клікабельна. `title`, `description`, `cover` (імпорт з `assets/` або `{ src, width, height }`; поле 4:3, картинка обрізається по центру), `coverAlt`, `href`, `role`, `year`, `tags`, `titleAs` (`h2`, `h3`), `coverLoading`. При hover і Tab росте на 16 px по ширині (`-m-2`), навколо потрібно 8 px вільного місця.
+- `Navigation` (клієнтський): `items` (`{ label, href }`, за замовчуванням Роботи `/work`, Про мене `/about`, Контакти `/contacts`), `activeHref` (межа `ink-muted`, `aria-current="page"`), `menuLabel`. Hover і Tab: текст `accent` з підкресленням. Між `md` і `lg` пункти стоять ближче (16 px між текстами замість 32). Менше `md` меню згортається в кнопку-бургер з іконкою `assets/icon-square-menu.svg` (`Button` `secondary` `iconOnly` без власної рамки, `menuLabel` стає `aria-label`), закривається клавішею Escape. Менше `md` кнопка меню 44×44 px, пункти відкритого меню заввишки щонайменше 44 px.
 - `Accordion` (клієнтський): список питань, відповідь відкривається натисканням. `items` (`{ question, answer }`, питання не повторюються), `defaultOpenIndex` (відкритий спочатку, з нуля; без нього всі закриті), `disabled`, `disabledReason`. Пункти відкриваються незалежно. Кожне питання — кнопка в `h3` з `aria-expanded`, тому став акордеон під заголовком `h2`. Вимкнений через `aria-disabled`.
 
 Імпорт: `import { Button } from "@/components/Button"`.
@@ -115,15 +115,21 @@
 ## CMS Keystatic
 
 - Режим локальний (`storage: local`), до GitHub підключимо пізніше. Адмінка: `/keystatic` на `npm run dev`, англійською.
-- Конфіг: `keystatic.config.tsx` у корені. Колекція `work` (кейси): title+slug, year, order, tags, description, cover, coverAlt, ogImage, draft, content (`fields.markdoc`); `entryLayout: "content"` (документ по центру, решта полів збоку). Адресу (slug) вписують вручну, перевірка `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
+- Конфіг: `keystatic.config.tsx` у корені. Колекція `work` (кейси): title+slug, year, role (необов'язкове), order, tags, description, cover, coverAlt, ogImage, draft, content (`fields.markdoc`); `entryLayout: "content"` (документ по центру, решта полів збоку). Адресу (slug) вписують вручну, перевірка `^[a-z0-9]+(?:-[a-z0-9]+)*$`.
 - Кейси: `content/work/<slug>/index.mdoc`. Картинки кейсів: `public/images/work/<slug>/` (теку зі slug Keystatic додає сам, `{slug}` у шляху не пишемо). Це виняток із правила про картинки лише в `assets/`.
 - Кореневі layout розділені через route groups: сайт `app/(site)/layout.tsx` (шапка, футер, фон, шрифт), адмінка `app/(admin)/layout.tsx` (чистий `<html>`, без стилів сайту). Адреси сторінок сайту не змінились. API адмінки: `app/api/keystatic/[...params]/route.ts`.
 - Якщо `next build` скаржиться на старі шляхи `app/page.js`, очисти `.next`.
+
+## Сторінки робіт
+
+- `/work` (список), `/work/[slug]` (кейс) і секція «Роботи» на головній беруть дані лише з `src/content/work.ts`: там відсіюються чернетки (`draft`), сортування за `order` і справжні розміри картинок із файлів (`sharp`). Інші місця `content/work/` напряму не читають.
+- Сторінка кейса має `instant = false`: без цього Next.js показує Insight, а з `<Suspense>` чернетка віддавала б 200 замість 404.
 
 ## Посилання
 
 - План сайту: `План сайту-портфоліо UI-дизайнера чернетка.md` (у корені проєкту).
 - Опис головної сторінки (секції, id, зміст, поведінка на 375–1440 px, компоненти): `docs/homepage.md`. Читай перед версткою секцій головної, після змін оновлюй.
+- Опис сторінок «Роботи» (`/work`) і кейса (`/work/[slug]`): `docs/work.md`. Читай перед змінами цих сторінок, після змін оновлюй.
 - Опис сторінки «Контакти» (`/contacts`): `docs/contact.md`. Читай перед версткою цієї сторінки, після змін оновлюй.
 - Опис сторінки «Про мене» (`/about`): `docs/about.md`. Читай перед версткою цієї сторінки, після змін оновлюй.
 - Спільне для всіх сторінок (обгортка, навігація, футер): `docs/layout.md`. Читай перед змінами шапки, футера чи `app/(site)/layout.tsx`, після змін оновлюй.

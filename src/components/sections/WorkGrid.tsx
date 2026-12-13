@@ -1,0 +1,35 @@
+import { WorkCard } from "@/components/WorkCard";
+import type { Work } from "@/src/content/work";
+
+type WorkGridProps = {
+  works: Work[];
+  /** Рівень заголовка картки: `h2` на сторінці «Роботи», `h3` під заголовком секції. */
+  titleAs?: "h2" | "h3";
+  /** Перший ряд карток на першому екрані: обкладинки завантажити одразу. */
+  eagerFirst?: boolean;
+};
+
+/** Сітка карток кейсів: 1 колонка на телефоні, 3 від 768 px. */
+export function WorkGrid({ works, titleAs = "h3", eagerFirst = false }: WorkGridProps) {
+  return (
+    <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {works.map((work, index) => (
+        // grid: картка тягнеться на висоту ряду й росте при hover в обидва боки.
+        <li key={work.slug} className="grid min-w-0">
+          <WorkCard
+            href={`/work/${work.slug}`}
+            title={work.title}
+            titleAs={titleAs}
+            role={work.role}
+            year={work.year ?? undefined}
+            tags={work.tags}
+            description={work.description}
+            cover={work.cover ?? undefined}
+            coverAlt={work.coverAlt}
+            coverLoading={eagerFirst && index < 3 ? "eager" : "lazy"}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}

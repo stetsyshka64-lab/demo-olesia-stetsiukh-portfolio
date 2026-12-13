@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: `
-Картка роботи в розділі «Роботи»: обкладинка, назва й короткий опис. Уся картка клікабельна й веде на сторінку роботи.
+Картка роботи в розділі «Роботи»: обкладинка, назва, роль і рік, теги й короткий опис. Уся картка клікабельна й веде на сторінку роботи.
 
 ### Параметри
 
@@ -18,9 +18,14 @@ const meta = {
 | --- | --- | --- |
 | \`title\` | назва роботи | немає |
 | \`description\` | короткий опис, одне-два речення | немає |
-| \`cover\` | обкладинка, імпортована з \`assets\` | немає |
+| \`cover\` | обкладинка: імпорт з \`assets\` або \`{ src, width, height }\` | порожнє поле \`surface\` |
 | \`coverAlt\` | опис обкладинки для скрінрідера | порожній (декоративна) |
 | \`href\` | адреса сторінки роботи | немає |
+| \`role\` | роль у проєкті | не показується |
+| \`year\` | рік | не показується |
+| \`tags\` | масив тегів | порожній |
+| \`titleAs\` | \`h2\`, \`h3\` | \`h3\` |
+| \`coverLoading\` | \`eager\` для першого екрана, \`lazy\` | \`lazy\` |
 
 ### Варіанти і стани
 
@@ -39,7 +44,8 @@ const meta = {
 
 - Для списку робіт на головній і сторінці «Роботи».
 - Назва коротка, опис не довший за два речення.
-- Обкладинку клади в \`assets\` і імпортуй у код, не бери з \`public\`.
+- Обкладинку клади в \`assets\` і імпортуй у код. Виняток — обкладинки кейсів з адмінки: вони лежать у \`public/images/work/\`, а \`width\` і \`height\` читаються з файлу.
+- Картинка будь-яких пропорцій заповнює поле 4:3 і обрізається по центру.
 - Для кнопки-дії на сторінці картка не підходить, там потрібна кнопка.
 
 ### Як брати в код
@@ -53,7 +59,10 @@ import { WorkCard } from "@/components/WorkCard";
   description="Редизайн замовлення: від меню до оплати."
   cover={cover}
   coverAlt="Екрани застосунку"
-  href="/works/coffee-app"
+  href="/work/coffee-app"
+  role="UI/UX-дизайнерка"
+  year={2026}
+  tags={["Mobile", "E-commerce"]}
 />
 \`\`\`
 `,
@@ -65,6 +74,11 @@ import { WorkCard } from "@/components/WorkCard";
     description: { control: "text" },
     coverAlt: { control: "text" },
     href: { control: "text" },
+    role: { control: "text" },
+    year: { control: "number" },
+    tags: { control: "object" },
+    titleAs: { control: "inline-radio", options: ["h2", "h3"] },
+    coverLoading: { control: false },
     cover: { control: false },
   },
   args: {
@@ -73,6 +87,10 @@ import { WorkCard } from "@/components/WorkCard";
     cover,
     coverAlt: "Екрани застосунку",
     href: "#",
+    role: "UI/UX-дизайнерка",
+    year: 2026,
+    tags: ["Mobile", "E-commerce"],
+    titleAs: "h3",
   },
   decorators: [
     (Story) => (
