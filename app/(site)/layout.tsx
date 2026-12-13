@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/src/components/sections/Footer";
 import { Header } from "@/src/components/sections/Header";
-import { unbounded } from "./fonts";
-import "./globals.css";
+import { unbounded } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Олеся Стецюх — UI/UX-дизайнерка",
