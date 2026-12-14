@@ -51,9 +51,10 @@ export function WorkCard({
     <Link
       href={href}
       className={
-        "flex flex-col overflow-hidden border border-line-subtle bg-canvas text-ink rounded-control " +
+        "group flex flex-col overflow-hiddenborder border-line-subtle bg-canvas text-ink rounded-control " +
         "relative outline-offset-2 hover:border-ink-muted hover:bg-surface " +
-        "hover:z-10 hover:-m-2 focus-visible:z-10 focus-visible:-m-2 " +
+        "hover:z-10 hover:-mx-2 hover:-mt-3 hover:-mb-2 " +
+        "focus-visible:z-10 focus-visible:-mx-2 focus-visible:-mt-3 focus-visible:-mb-2 " +
         "motion-safe:transition-all " +
         "focus-visible:outline-2 focus-visible:outline-ink"
       }
@@ -71,7 +72,18 @@ export function WorkCard({
           />
         )}
       </div>
-      <div className="flex flex-col gap-3 p-6 md:p-4 lg:p-6">
+      {/* При hover і focus картка ширшає, а поля тексту ростуть на стільки ж: ширина рядків
+          не змінюється і текст не переноситься. 12 px зверху компенсують ріст обкладинки 4:3. */}
+      <div
+        className={
+          "flex flex-col gap-3 p-6 md:p-4 lg:p-6 motion-safe:transition-all " +
+          "group-hover:px-8 group-hover:pb-8 md:group-hover:px-6 md:group-hover:pb-6 " +
+          "lg:group-hover:px-8 lg:group-hover:pb-8 " +
+          "group-focus-visible:px-8 group-focus-visible:pb-8 " +
+          "md:group-focus-visible:px-6 md:group-focus-visible:pb-6 " +
+          "lg:group-focus-visible:px-8 lg:group-focus-visible:pb-8"
+        }
+      >
         <Title className="text-heading break-words hyphens-auto">{title}</Title>
         {meta && <p className="text-caption text-ink-muted">{meta}</p>}
         {tags.length > 0 && (
