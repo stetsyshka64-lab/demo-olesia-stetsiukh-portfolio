@@ -147,6 +147,26 @@
   --color-on-brand: #ffffff; /* знак на іконці соцмережі */
 }
 
+/*
+  Поява першого екрана (src/animations/HeroIntro.tsx). Елементи сховані ще в першому кадрі,
+  щоб не блимати до старту GSAP. Без JavaScript і з вимкненим рухом нічого не ховаємо.
+  Якщо скрипт не запустився, за 4 с елементи з'являються самі.
+  Шапка ховається лише на сторінці з героєм і поки її поява не відбулася.
+*/
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  #hero [data-intro],
+  :root:not([data-intro-header]):has(#hero) #header {
+    opacity: 0;
+    animation: intro-failsafe 0s 4s forwards;
+  }
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-canvas);

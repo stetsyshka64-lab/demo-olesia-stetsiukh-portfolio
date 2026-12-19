@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/Button";
+import { HeroIntro } from "@/src/animations/HeroIntro";
 import circle from "@/assets/hero-circle-soft.svg";
 import circleMobile from "@/assets/hero-circle-soft-mobile.svg";
 import circleTablet from "@/assets/hero-circle-soft-tablet.svg";
@@ -41,7 +42,8 @@ function Bullet({ className }: { className?: string }) {
 export function Hero() {
   return (
     // Обгортка без position: декор і соцмережі рахують позиції від обгортки сторінки.
-    <div id="hero">
+    // data-intro позначає появу при відкритті: "rise" — по черзі згори вниз, "fade" — проявляється.
+    <HeroIntro id="hero">
       {/*
         Декор: великі рожеві кола. Шар повторює пропорції кадрів макета
         (375×1180, 768×1080, 1024×1080, 1300×1080, 1440×1080, 1920×1080),
@@ -104,8 +106,8 @@ export function Hero() {
             <div className="flex flex-col md:flex-row md:items-start xl:items-center xl:justify-between xl:pt-3 xl:pr-6 wide:pr-8 2xl:pt-6 2xl:pr-0">
               <div className="flex flex-col gap-8 md:w-29/60 md:shrink-0 lg:w-5/12 xl:w-1/2 wide:w-6/13 2xl:w-2/5">
                 <div className="relative flex flex-col items-center gap-4 text-center md:items-start md:gap-6 md:text-left xl:gap-8">
-                  <p className="text-caption uppercase md:text-body">UI/UX-дизайнерка · Figma</p>
-                  <h1 className="text-display-mobile break-words md:text-display-tablet md:whitespace-nowrap xl:text-display">
+                  <p data-intro="rise" className="text-caption uppercase md:text-body">UI/UX-дизайнерка · Figma</p>
+                  <h1 data-intro="rise" className="text-display-mobile break-words md:text-display-tablet md:whitespace-nowrap xl:text-display">
                     Від ідеї
                     <br aria-hidden="true" />
                     до екранів
@@ -113,7 +115,7 @@ export function Hero() {
                     разом.
                   </h1>
                   {/* Праве поле ліда з кроків: з 1280 px 56 (32 + 24), з 2xl 104 (32 + 32 + 8 + 32) */}
-                  <div className="w-full 2xl:pr-8">
+                  <div data-intro="rise" className="w-full 2xl:pr-8">
                     <div className="xl:pr-8 2xl:mr-2">
                       <p className="text-lead-mobile md:text-lead xl:pr-6 2xl:pr-8">
                         Допоможу стартапам і малому бізнесу пройти шлях від ідеї до готових UI-екранів у Figma —
@@ -127,6 +129,7 @@ export function Hero() {
                     alt=""
                     aria-hidden="true"
                     sizes="30vw"
+                    data-intro="fade"
                     className="absolute top-1/13 left-17/22 w-12/53 rotate-25 md:hidden"
                   />
                 </div>
@@ -134,12 +137,16 @@ export function Hero() {
                 <div className="xl:pt-8">
                   <div className="xl:pt-8">
                     <div className="flex flex-col gap-6 xl:flex-row xl:items-center">
-                      <Button href="#cases" icon="arrow" className="max-md:h-15">
-                        Переглянути роботи
-                      </Button>
-                      <Button href="#contacts" variant="secondary" icon="arrow" className="max-md:h-15">
-                        Написати мені
-                      </Button>
+                      <div data-intro="rise" className="flex flex-col">
+                        <Button href="#cases" icon="arrow" className="max-md:h-15">
+                          Переглянути роботи
+                        </Button>
+                      </div>
+                      <div data-intro="rise" className="flex flex-col">
+                        <Button href="#contacts" variant="secondary" icon="arrow" className="max-md:h-15">
+                          Написати мені
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -150,7 +157,7 @@ export function Hero() {
                 (його пропорції вміщують стікер), з 1280 px від зовнішнього.
                 Від 1024 до 1379 px весь блок зменшений на 10%, нижній край лишається на місці.
               */}
-              <div className="sm:mx-auto sm:w-2/3 md:mx-0 md:w-auto md:flex-1 md:pt-6 lg:max-roomy:origin-bottom lg:max-roomy:scale-90 lg:pt-0 xl:relative xl:w-25/53 xl:flex-none xl:pt-8 xl:pb-4 wide:w-41/80 wide:pb-0 2xl:w-10/21">
+              <div data-intro="fade" className="sm:mx-auto sm:w-2/3 md:mx-0 md:w-auto md:flex-1 md:pt-6 lg:max-roomy:origin-bottom lg:max-roomy:scale-90 lg:pt-0 xl:relative xl:w-25/53 xl:flex-none xl:pt-8 xl:pb-4 wide:w-41/80 wide:pb-0 2xl:w-10/21">
                 <div className="pt-6 lg:pt-2 xl:pt-0">
                   <div className="relative aspect-343/298 md:aspect-364/445 lg:aspect-527/548 xl:static xl:aspect-auto xl:pt-2 wide:pt-6">
                     <Image
@@ -211,7 +218,7 @@ export function Hero() {
         </div>
 
         {/* Стрічка процесу: з 768 px під героєм, з 1280 px в один рядок. Від 821 до 1023 px на 24 px ближче */}
-        <div className="hidden md:block md:px-8 md:pt-6 compact:pt-0 lg:pt-0 xl:pt-8">
+        <div data-intro="fade" className="hidden md:block md:px-8 md:pt-6 compact:pt-0 lg:pt-0 xl:pt-8">
           {/* Відступ зверху з 2xl 96 px: три кроки по 32 px */}
           <div className="lg:px-8 2xl:pt-8">
             <ul
@@ -239,13 +246,13 @@ export function Hero() {
       </div>
 
       {/* Соцмережі лише з 768 px (на телефоні вони є у футері): висота від верху рахується в тому ж кадрі, що й декор */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 hidden md:block md:aspect-32/45 lg:aspect-128/135 xl:aspect-65/54 wide:aspect-4/3 2xl:aspect-16/9">
+      <div data-intro="fade" className="pointer-events-none absolute inset-x-0 top-0 hidden md:block md:aspect-32/45 lg:aspect-128/135 xl:aspect-65/54 wide:aspect-4/3 2xl:aspect-16/9">
         {/* Між іконками 24 px, з 1280 px 48 px (gap 24 + по 12 px зверху й знизу) */}
         <SocialLinks
           className="pointer-events-auto absolute top-26/135 right-8 flex flex-col items-center gap-6 lg:top-151/540 lg:pr-8 xl:top-5/18 xl:pr-6 wide:pr-8 2xl:top-31/90 2xl:pr-6"
           itemClassName="xl:py-3"
         />
       </div>
-    </div>
+    </HeroIntro>
   );
 }
