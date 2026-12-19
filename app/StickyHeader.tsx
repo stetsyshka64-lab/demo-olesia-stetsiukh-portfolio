@@ -21,6 +21,7 @@ export function StickyHeader({ id, children }: { id?: string; children: ReactNod
   return (
     <header
       id={id}
+      data-site-header
       className={
         "sticky top-0 z-20 border-b pb-4 " +
         (scrolled ? "border-line-subtle bg-canvas" : "border-transparent")

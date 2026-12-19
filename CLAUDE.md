@@ -116,6 +116,7 @@
 - Поява першого екрана (`/`, `/work`, `/about` і `/contacts`): `PageIntro.tsx`, елементи позначені `data-intro` (`rise`, `lines` — по рядках, або `fade`). Щоб вони не блимали, початковий прихований стан задано в `app/globals.css` разом із запасним показом через 4 с. Опис — у `docs/homepage.md`, `docs/work.md`, `docs/about.md` і `docs/contact.md`.
 - Поява при скролі на всіх сторінках: `ScrollReveals.tsx` (стоїть у `app/(site)/layout.tsx`). Нову секцію позначай `data-reveal`: `rise` (заголовки, абзаци, рядки списків, картки; заголовок секції `SectionShell` позначає сам, на слова не ділимо), `card` (картка з обкладинкою), `line` (лінія окремим елементом, не `border`), `photo`, `fade`; `data-parallax` — рух за скролом (не став на елемент, якому вже задано `rotate`, `scale` чи рух появи). Елемент з'являється один раз за візит; ховає лише JavaScript і лише те, що нижче вікна. Картки з власним переходом hover рухай за обгортку.
 - `photo` й обкладинки карток розкриваються через `clip-path` — виняток із правила про `transform` і `opacity`.
+- Перехід між сторінками (crossfade, 250 мс): `PageTransition.tsx` (React `ViewTransition`, не GSAP), стилі `::view-transition-*` в `app/globals.css`. `<main>` кожної нової сторінки сайту обгортай у `<PageTransition>`. Адмінки це не стосується.
 - Правила скілів GSAP лежать у `.claude/skills/gsap-*`.
 
 ## Форма заявки

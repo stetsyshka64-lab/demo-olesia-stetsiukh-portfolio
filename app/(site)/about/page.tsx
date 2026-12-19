@@ -1,3 +1,4 @@
+import { PageTransition } from "@/src/animations/PageTransition";
 import { AboutCollaboration } from "@/src/components/sections/AboutCollaboration";
 import { AboutCta } from "@/src/components/sections/AboutCta";
 import { AboutExperience } from "@/src/components/sections/AboutExperience";
@@ -12,13 +13,15 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <main>
-      <PageIntro>
-        <AboutIntro />
-      </PageIntro>
-      <AboutExperience />
-      <AboutCollaboration />
-      <AboutCta />
-    </main>
+    <PageTransition>
+      <main>
+        <PageIntro>
+          <AboutIntro />
+        </PageIntro>
+        <AboutExperience />
+        <AboutCollaboration />
+        <AboutCta />
+      </main>
+    </PageTransition>
   );
 }

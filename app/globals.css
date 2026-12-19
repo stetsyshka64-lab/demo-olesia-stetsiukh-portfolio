@@ -175,3 +175,40 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Перехід між сторінками (src/animations/PageTransition.tsx): лише прозорість. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 250ms;
+  animation-timing-function: ease;
+}
+
+/* Шапка не бере участі в переході й лишається над сторінками, що перетікають. */
+[data-site-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

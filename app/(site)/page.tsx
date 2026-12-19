@@ -1,3 +1,4 @@
+import { PageTransition } from "@/src/animations/PageTransition";
 import { About } from "@/src/components/sections/About";
 import { Audience } from "@/src/components/sections/Audience";
 import { Cases } from "@/src/components/sections/Cases";
@@ -13,13 +14,15 @@ export const metadata = pageMetadata({
 
 export default function Home() {
   return (
-    <main id="top">
-      <Hero />
-      <Audience />
-      <Process />
-      <Cases />
-      <About />
-      <Contacts />
-    </main>
+    <PageTransition>
+      <main id="top">
+        <Hero />
+        <Audience />
+        <Process />
+        <Cases />
+        <About />
+        <Contacts />
+      </main>
+    </PageTransition>
   );
 }
