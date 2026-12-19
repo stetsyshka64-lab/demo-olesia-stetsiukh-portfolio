@@ -25,13 +25,13 @@ export function AboutIntro() {
           {/* На телефоні поля навколо фото по 32 px; від 768 px ширину задає сама рамка */}
           <div className="px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center md:px-0 md:pt-4">
             {/* Полароїдна рамка з широким нижнім полем; трохи нахилена (разовий декор) */}
-            {/* Стоїть по центру: від 496 (narrow) до 767 px на 15% вужча, від 768 px 4/5 колонки */}
-            <div className="rotate-2 rounded-control border border-line-subtle bg-canvas px-4 pt-4 pb-2 drop-shadow-lg drop-shadow-ink/20 narrow:max-md:mx-auto narrow:max-md:w-17/20 md:mx-auto md:w-4/5">
+            {/* Стоїть по центру: від 496 (narrow) до 767 px на 15% вужча, від 768 px 6/7 колонки, але не ширше за 57.8% висоти екрана */}
+            <div className="rotate-2 rounded-control border border-line-subtle bg-canvas px-4 pt-4 pb-2 drop-shadow-lg drop-shadow-ink/20 narrow:max-md:mx-auto narrow:max-md:w-17/20 md:mx-auto md:w-6/7 md:max-w-portrait">
               <Image
                 src={portrait}
                 alt="Олеся Стецюх усміхається в сонцезахисних окулярах на літньому лузі"
                 preload
-                sizes="(min-width: 1536px) 560px, (min-width: 768px) 36vw, 75vw"
+                sizes="(min-width: 768px) min(39vw, 58vh), 75vw"
                 className="aspect-portrait h-auto w-full rounded-control object-cover"
               />
               {/* Напис від руки й намальоване сердечко на нижньому полі */}

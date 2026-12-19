@@ -41,7 +41,13 @@ const projects = [
  */
 export function AboutExperience() {
   return (
-    <SectionShell id="experience" title="Досвід" titleClassName="text-title-mobile md:text-title-tablet lg:text-title">
+    // Від md відстань до знайомства менша за pt-section, щоб перший екран був заповненішим.
+    <SectionShell
+      id="experience"
+      title="Досвід"
+      titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
+      spacingClassName="pt-section md:mt-8 md:pt-8"
+    >
       <div className="flex flex-col gap-8 pt-8 text-center md:text-left">
         <p className="text-body">
           Я навчалася дизайну на курсі GoIT. Усі чотири проєкти нижче — навчальні, і в кожному я пройшла шлях від
