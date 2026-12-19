@@ -28,8 +28,10 @@ export function ContactsNextSteps() {
           {steps.map(({ number, text }) => (
             <li
               key={text}
-              className="flex flex-col items-center gap-4 border-t border-line-subtle pt-6 text-center md:flex-row md:gap-8 md:text-left lg:flex-col lg:items-start lg:gap-6"
+              data-reveal="rise"
+              className="relative flex flex-col items-center gap-4 pt-6 text-center md:flex-row md:gap-8 md:text-left lg:flex-col lg:items-start lg:gap-6"
             >
+              <span data-reveal="line" aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-line-subtle" />
               {/* Номер на картинці для очей; читач екрана бере його зі списку ol. */}
               <Image
                 src={number}

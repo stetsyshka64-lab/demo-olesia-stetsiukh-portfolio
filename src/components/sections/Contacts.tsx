@@ -7,9 +7,11 @@ export function Contacts() {
   return (
     <SectionShell id="contacts" title="Залиште заявку, і я зв'яжуся з вами" titleClassName="text-title-mobile md:text-title-tablet lg:text-title">
       <div className="flex flex-col gap-8 pt-8">
-        <ContactForm />
+        <div data-reveal="rise">
+          <ContactForm />
+        </div>
         {/* Окремий блок на surface, щоб шлях на /contacts не губився під формою */}
-        <div className="flex flex-col items-center gap-6 rounded-control border border-line bg-surface p-6 text-center md:flex-row md:justify-between md:text-left">
+        <div data-reveal="rise" className="flex flex-col items-center gap-6 rounded-control border border-line bg-surface p-6 text-center md:flex-row md:justify-between md:text-left">
           <div className="flex flex-col gap-2">
             <p className="text-lead">Зручніше написати напряму?</p>
             <p className="text-body">Пошта, Telegram та інші способи зв’язку.</p>

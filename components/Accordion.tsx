@@ -64,14 +64,16 @@ export function Accordion({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="border-b border-line-subtle">
+      {/* Лінії — окремі елементи, щоб сайт міг малювати їх при скролі (data-reveal) */}
+      <div>
         {items.map(({ question, answer }, index) => {
           const expanded = !disabled && open.includes(index);
           const buttonId = `${id}-button-${index}`;
           const panelId = `${id}-panel-${index}`;
 
           return (
-            <div key={question} className="border-t border-line-subtle">
+            <div key={question} data-reveal="rise" className="relative">
+              <span data-reveal="line" aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-line-subtle" />
               <h3>
                 <button
                   type="button"
@@ -97,6 +99,7 @@ export function Accordion({
             </div>
           );
         })}
+        <span data-reveal="line" aria-hidden="true" className="block h-px bg-line-subtle" />
       </div>
       {showReason && (
         <p id={reasonId} className="text-caption text-ink-muted">

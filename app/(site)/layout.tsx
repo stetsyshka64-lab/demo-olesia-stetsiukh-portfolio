@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { ScrollReveals } from "@/src/animations/ScrollReveals";
 import { Footer } from "@/src/components/sections/Footer";
 import { Header } from "@/src/components/sections/Header";
 import { PreviewBanner } from "@/src/components/sections/PreviewBanner";
@@ -27,6 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
           <PreviewBanner />
+          {/* usePathname на динамічних адресах потребує Suspense */}
+          <Suspense>
+            <ScrollReveals />
+          </Suspense>
         </div>
       </body>
     </html>

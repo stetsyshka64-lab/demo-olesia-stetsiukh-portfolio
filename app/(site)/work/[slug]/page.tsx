@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
+import { PageIntro } from "@/src/animations/PageIntro";
 import { CaseContent } from "@/src/components/sections/CaseContent";
 import { SectionShell } from "@/src/components/sections/SectionShell";
 import { WorkGrid } from "@/src/components/sections/WorkGrid";
@@ -46,33 +47,36 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <main>
-      <SectionShell
-        id="case"
-        title={work.title}
-        titleAs="h1"
-        titleClassName="text-title-mobile md:text-title-tablet lg:text-title break-words hyphens-auto"
-        spacingClassName="pt-2 md:pt-4"
-      >
-        <div className="flex flex-col items-center gap-4 pt-4 text-center md:items-start md:text-left">
-          {meta && <p className="text-caption text-ink-muted">{meta}</p>}
-          {work.tags.length > 0 && (
-            <ul aria-label="Теги" className="flex flex-wrap justify-center gap-2 md:justify-start">
-              {work.tags.map((tag, index) => (
-                <li key={index} className="border border-line-subtle px-2 text-caption rounded-control">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {/* Від lg текст займає дві колонки з трьох, щоб рядки не були задовгими */}
-        <div className="grid grid-cols-1 pt-8 lg:grid-cols-3">
-          <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
-            <p className="break-words text-lead-mobile md:text-lead">{work.description}</p>
-            {content && <CaseContent content={content} />}
+      <PageIntro key={slug}>
+        <SectionShell
+          id="case"
+          title={work.title}
+          titleAs="h1"
+          titleIntro="rise"
+          titleClassName="text-title-mobile md:text-title-tablet lg:text-title break-words hyphens-auto"
+          spacingClassName="pt-2 md:pt-4"
+        >
+          <div data-intro="rise" className="flex flex-col items-center gap-4 pt-4 text-center md:items-start md:text-left">
+            {meta && <p className="text-caption text-ink-muted">{meta}</p>}
+            {work.tags.length > 0 && (
+              <ul aria-label="Теги" className="flex flex-wrap justify-center gap-2 md:justify-start">
+                {work.tags.map((tag, index) => (
+                  <li key={index} className="border border-line-subtle px-2 text-caption rounded-control">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        </div>
-      </SectionShell>
+          {/* Від lg текст займає дві колонки з трьох, щоб рядки не були задовгими */}
+          <div className="grid grid-cols-1 pt-8 lg:grid-cols-3">
+            <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
+              <p data-intro="rise" className="break-words text-lead-mobile md:text-lead">{work.description}</p>
+              {content && <CaseContent content={content} />}
+            </div>
+          </div>
+        </SectionShell>
+      </PageIntro>
 
       <SectionShell
         id="other-works"
@@ -83,9 +87,9 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           {others.length > 0 ? (
             <WorkGrid works={others} />
           ) : (
-            <p className="text-center text-body md:text-left">Інші кейси з’являться пізніше.</p>
+            <p data-reveal="rise" className="text-center text-body md:text-left">Інші кейси з’являться пізніше.</p>
           )}
-          <div className="flex justify-center md:justify-start">
+          <div data-reveal="rise" className="flex justify-center md:justify-start">
             <Button href="/work" variant="secondary" icon="arrow" className="max-md:h-15 max-md:w-full">
               Усі роботи
             </Button>

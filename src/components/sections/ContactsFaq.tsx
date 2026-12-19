@@ -34,7 +34,7 @@ function Signs({ className }: { className: string }) {
   const image = "h-32 w-auto rotate-12 drop-shadow-lg drop-shadow-ink/20 lg:h-44";
 
   return (
-    <div aria-hidden="true" className={`items-start justify-center gap-6 ${className}`}>
+    <div data-reveal="rise" aria-hidden="true" className={`items-start justify-center gap-6 ${className}`}>
       <Image src={question} alt="" sizes="128px" className={image} />
       <Image src={exclamation} alt="" sizes="96px" className={image} />
     </div>

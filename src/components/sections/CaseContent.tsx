@@ -6,20 +6,20 @@ import type { ContentNode } from "@/src/content/work";
   Вигляд тексту кейсу з редактора Keystatic. Заголовок першого рівня стає h2:
   h1 на сторінці один, це назва кейсу.
 */
-const tags: Record<string, { as?: string; className?: string }> = {
+const tags: Record<string, { as?: string; className?: string; reveal?: "rise" | "line" }> = {
   article: { as: "div", className: "flex flex-col gap-6 break-words" },
-  h1: { as: "h2", className: "pt-6 text-title-mobile md:text-title-tablet" },
-  h2: { className: "pt-6 text-title-mobile md:text-title-tablet" },
-  h3: { className: "pt-4 text-heading" },
-  h4: { className: "text-lead" },
-  h5: { className: "text-lead" },
-  h6: { className: "text-lead" },
-  p: { className: "text-body" },
+  h1: { reveal: "rise", as: "h2", className: "pt-6 text-title-mobile md:text-title-tablet" },
+  h2: { reveal: "rise", className: "pt-6 text-title-mobile md:text-title-tablet" },
+  h3: { reveal: "rise", className: "pt-4 text-heading" },
+  h4: { reveal: "rise", className: "text-lead" },
+  h5: { reveal: "rise", className: "text-lead" },
+  h6: { reveal: "rise", className: "text-lead" },
+  p: { reveal: "rise", className: "text-body" },
   ul: { className: "flex list-disc flex-col gap-2 pl-6 text-body" },
   ol: { className: "flex list-decimal flex-col gap-2 pl-6 text-body" },
-  li: {},
-  blockquote: { className: "flex flex-col gap-4 border-l-2 border-line pl-4 text-ink-muted" },
-  hr: { className: "border-line-subtle" },
+  li: { reveal: "rise", },
+  blockquote: { reveal: "rise", className: "flex flex-col gap-4 border-l-2 border-line pl-4 text-ink-muted" },
+  hr: { reveal: "line", className: "border-line-subtle" },
   a: {
     className:
       "underline underline-offset-4 decoration-2 hover:text-accent " +
@@ -30,8 +30,8 @@ const tags: Record<string, { as?: string; className?: string }> = {
   s: {},
   br: {},
   code: { className: "bg-surface px-2" },
-  pre: { className: "overflow-x-auto border border-line-subtle p-4 text-body rounded-control" },
-  table: { className: "w-full border-collapse text-left text-body" },
+  pre: { reveal: "rise", className: "overflow-x-auto border border-line-subtle p-4 text-body rounded-control" },
+  table: { reveal: "rise", className: "w-full border-collapse text-left text-body" },
   thead: {},
   tbody: {},
   tr: {},
@@ -47,15 +47,16 @@ function render(node: ContentNode, key: number, state: { eagerImage: boolean }):
     const loading = state.eagerImage ? "eager" : "lazy";
     state.eagerImage = false;
     return (
-      <Image
-        key={key}
-        {...node.image}
-        loading={loading}
-        alt={String(node.attributes.alt ?? "")}
-        sizes="(min-width: 1024px) 66vw, 100vw"
-        // Справжні width і height з файлу: пропорції зберігаються, вузька картинка не розтягується.
-        className="mx-auto h-auto max-w-full rounded-control md:mx-0"
-      />
+      <div key={key} data-reveal="photo" data-parallax>
+        <Image
+          {...node.image}
+          loading={loading}
+          alt={String(node.attributes.alt ?? "")}
+          sizes="(min-width: 1024px) 66vw, 100vw"
+          // Справжні width і height з файлу: пропорції зберігаються, вузька картинка не розтягується.
+          className="mx-auto h-auto max-w-full rounded-control md:mx-0"
+        />
+      </div>
     );
   }
 
@@ -70,6 +71,7 @@ function render(node: ContentNode, key: number, state: { eagerImage: boolean }):
     {
       key,
       className: tag.className,
+      "data-reveal": tag.reveal,
       href,
       title,
       start,

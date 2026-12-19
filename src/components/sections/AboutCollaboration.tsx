@@ -38,7 +38,7 @@ export function AboutCollaboration() {
       <div className="flex flex-col gap-8 pt-8 text-center md:text-left">
         <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
           {steps.map(({ number, title, text }) => (
-            <li key={title} className="flex flex-col gap-3">
+            <li key={title} data-reveal="rise" className="flex flex-col gap-3">
               {/* До 767 px рядки однакової ширини по центру, тому номери стоять один під одним */}
               <div className="mx-auto flex w-64 items-center gap-3 md:mx-0 md:w-auto">
                 {/* Номер на картинці для очей; читач екрана бере його зі списку ol. */}

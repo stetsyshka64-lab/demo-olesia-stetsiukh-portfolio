@@ -15,12 +15,14 @@ export function AboutCta() {
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
     >
       <div className="flex flex-col items-center gap-8 pt-8 text-center md:items-start md:text-left">
-        <p className="text-body">
+        <p data-reveal="rise" className="text-body">
           Розкажіть про неї, навіть якщо поки це лише кілька думок. Відповідаю протягом одного робочого дня.
         </p>
-        <Button href="/contacts" icon="arrow" className="max-md:h-15 max-md:w-full">
-          Обговорити проєкт
-        </Button>
+        <div data-reveal="rise" className="flex flex-col max-md:w-full">
+          <Button href="/contacts" icon="arrow" className="max-md:h-15 max-md:w-full">
+            Обговорити проєкт
+          </Button>
+        </div>
       </div>
     </SectionShell>
   );

@@ -17,7 +17,7 @@ export function WorkGrid({ works, titleAs = "h3", eagerFirst = false, intro = fa
     <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
       {works.map((work, index) => (
         // grid: картка тягнеться на висоту ряду й росте при hover в обидва боки.
-        <li key={work.slug} data-intro={intro ? "rise" : undefined} className="grid min-w-0">
+        <li key={work.slug} data-intro={intro ? "rise" : undefined} data-reveal={intro ? undefined : "card"} className="grid min-w-0">
           <WorkCard
             href={`/work/${work.slug}`}
             title={work.title}

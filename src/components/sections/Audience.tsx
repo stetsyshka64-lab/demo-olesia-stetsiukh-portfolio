@@ -41,7 +41,7 @@ export function Audience() {
           <div className="xl:pt-4">
             <ul className="flex flex-col gap-3 sm:grid sm:grid-cols-3 sm:gap-0 xl:gap-8">
               {audiences.map((audience) => (
-                <li key={audience.title[0]} className="mx-auto w-full max-w-2xs sm:max-w-sm xl:max-w-md xl:px-6">
+                <li key={audience.title[0]} data-reveal="rise" className="mx-auto w-full max-w-2xs sm:max-w-sm xl:max-w-md xl:px-6">
                   <div className={`relative ${audience.tilt}`}>
                     {/* Листок: свій малюнок на телефоні, від sm і від xl */}
                     <Image src={paperMobile} alt="" className="h-auto w-full sm:hidden" />

@@ -49,14 +49,14 @@ export function AboutExperience() {
       spacingClassName="pt-section md:mt-8 md:pt-8"
     >
       <div className="flex flex-col gap-8 pt-8 text-center md:text-left">
-        <p className="text-body">
+        <p data-reveal="rise" className="text-body">
           Я навчалася дизайну на курсі GoIT. Усі чотири проєкти нижче — навчальні, і в кожному я пройшла шлях від
           вивчення задачі до готових екранів.
         </p>
         <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {projects.map(({ icon, iconTilt, title, text }) => (
             // Над листком 32 px під іконку, яка виступає за його край.
-            <li key={title} className="flex flex-col pt-8">
+            <li key={title} data-reveal="rise" className="flex flex-col pt-8">
               <div className="relative flex-1 pt-8 pr-6 pb-8 pl-8">
                 <NotebookSheet />
                 <Image

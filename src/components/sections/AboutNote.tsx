@@ -16,7 +16,7 @@ export function AboutNote({ children }: { children: string }) {
       <Image src={circle} alt="" className={`pointer-events-none -z-10 ${position}`} />
       <div className="relative overflow-hidden rounded-control bg-surface">
         <Image src={circleCanvas} alt="" className={`pointer-events-none ${position}`} />
-        <p className="relative p-6 text-body">{children}</p>
+        <p data-reveal="rise" className="relative p-6 text-body">{children}</p>
       </div>
     </div>
   );

@@ -13,9 +13,9 @@ export async function Cases() {
         {works.length > 0 ? (
           <WorkGrid works={works} />
         ) : (
-          <p className="text-center text-body md:text-left">Кейси з’являться пізніше.</p>
+          <p data-reveal="rise" className="text-center text-body md:text-left">Кейси з’являться пізніше.</p>
         )}
-        <div className="flex justify-center md:justify-start">
+        <div data-reveal="rise" className="flex justify-center md:justify-start">
           <Button href="/work" variant="secondary" icon="arrow" className="max-md:h-15 max-md:w-full">
             Усі роботи
           </Button>

@@ -59,6 +59,7 @@ export function Process() {
             {steps.map((step, index) => (
               <li
                 key={step.title}
+                data-reveal="rise"
                 className="flex flex-col rounded-card border border-line-subtle bg-canvas p-6 md:p-4 lg:p-6 xl:p-8"
               >
                 {/* Номер кроку для очей; читач екрана бере його зі списку ol. */}

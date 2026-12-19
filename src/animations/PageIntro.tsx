@@ -5,6 +5,8 @@ import { gsap, SplitText, useGSAP } from "./gsap";
 
 // Чи вже вирішена доля шапки після завантаження документа.
 let headerSettled = false;
+// Сторінки, де поява вже відбулася: після повернення все видно одразу.
+const played = new Set<string>();
 
 // Шапка з'являється лише тоді, коли сайт відкрили саме на цій сторінці:
 // після переходу з іншої сторінки вона вже на екрані й не повинна блимати.
@@ -38,6 +40,19 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
       const media = gsap.matchMedia();
       media.add("(prefers-reduced-motion: no-preference)", (context) => {
         const q = gsap.utils.selector(root);
+        const path = window.location.pathname;
+        if (played.has(path)) {
+          gsap.set(q("[data-intro]"), { opacity: 1 });
+          settleHeader();
+          return;
+        }
+        // Що нижче першого екрана, з'явиться при скролі (ScrollReveals).
+        for (const element of q("[data-intro]") as Element[]) {
+          if (element.getBoundingClientRect().top < window.innerHeight) continue;
+          const card = element.matches("li") && element.querySelector("img");
+          element.setAttribute("data-reveal", element.getAttribute("data-intro") === "fade" ? "fade" : card ? "card" : "rise");
+          element.removeAttribute("data-intro");
+        }
         const blocks: Element[] = q('[data-intro="lines"]');
         const fade: Element[] = q('[data-intro="fade"]');
         if (animateHeader && header) fade.push(header);
@@ -57,6 +72,7 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
             onComplete: () => {
               // Повертаємо суцільний текст, щоб він переносився при зміні ширини.
               split?.revert();
+              played.add(path);
               if (animateHeader) settleHeader();
             },
           });
@@ -69,14 +85,14 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
           });
           // Без step останній крок стартує на 0,8 с і закінчує на 1,4 с.
           const pause = step ?? 0.8 / Math.max(1, last);
-          timeline.fromTo(
+          if (rise.length) timeline.fromTo(
             rise,
             { opacity: 0, y: -16 },
             { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: (index: number) => steps[index] * pause, clearProps: "transform" },
             0,
           );
           // Решта проявляється разом і теж закінчує на 1,4 с.
-          timeline.fromTo(fade, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.inOut" }, 0.4);
+          if (fade.length) timeline.fromTo(fade, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.inOut" }, 0.4);
         };
 
         if (!blocks.length) {

@@ -19,7 +19,7 @@ export function Footer() {
     // pt-section відділяє футер від останньої секції; mt-auto тримає його внизу на коротких сторінках.
     <footer id="footer" className="mt-auto pt-section">
       {/* Фон surface і розділювач на всю ширину сторінки */}
-      <div className="flex flex-col items-center gap-4 border-t border-line-subtle bg-surface px-4 py-8 text-center">
+      <div data-reveal="fade" className="flex flex-col items-center gap-4 border-t border-line-subtle bg-surface px-4 py-8 text-center">
         <nav aria-label="Меню у футері">
           <ul className="flex flex-wrap items-center justify-center gap-8">
             {pages.map(({ label, href }) => (

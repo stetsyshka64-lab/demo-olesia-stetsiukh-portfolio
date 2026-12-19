@@ -42,7 +42,7 @@ export function SectionShell({
 }: SectionShellProps) {
   const titleId = `${id}-title`;
   const heading = (
-    <Title id={titleId} data-intro={titleIntro} className={`text-center md:text-left ${titleClassName}`}>
+    <Title id={titleId} data-intro={titleIntro} data-reveal={titleIntro ? undefined : "rise"} className={`text-center md:text-left ${titleClassName}`}>
       {title}
     </Title>
   );

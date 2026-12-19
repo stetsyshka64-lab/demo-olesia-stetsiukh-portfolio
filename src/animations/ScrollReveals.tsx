@@ -1,0 +1,152 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { gsap, ScrollTrigger, useGSAP } from "./gsap";
+
+/*
+  Поява при скролі для всіх сторінок. Секція лише позначає елементи:
+  data-reveal="rise"  — піднімається й проявляється (заголовки, абзаци, рядки списків, картки);
+  data-reveal="card"  — те саме, а обкладинка ще розкривається й трохи рухається за скролом;
+  data-reveal="line"  — лінія малюється зліва направо;
+  data-reveal="photo" — фото розкривається згори вниз;
+  data-reveal="fade"  — лише проявляється (футер цілим);
+  data-parallax       — трохи рухається за скролом.
+
+  Ховає тільки JavaScript і тільки те, що нижче вікна. Тому без скрипта, з вимкненим рухом
+  і вище поточної прокрутки все видно одразу.
+*/
+
+const DURATION = 0.7;
+
+// Що вже з'явилося: повторно не анімуємо ні після скролу, ні після повернення на сторінку.
+const shownElements = new WeakSet<Element>();
+const shownKeys = new Set<string>();
+
+type Kind = "rise" | "card" | "line" | "photo" | "fade";
+
+const hidden: Record<Kind, gsap.TweenVars> = {
+  rise: { opacity: 0, y: 40 },
+  card: { opacity: 0, y: 40 },
+  line: { scaleX: 0, transformOrigin: "left center" },
+  photo: { clipPath: "inset(0% 0% 100% 0%)" },
+  fade: { opacity: 0 },
+};
+
+const kindOf = (element: Element) => element.getAttribute("data-reveal") as Kind;
+
+function play(element: HTMLElement, delay: number) {
+  const kind = kindOf(element);
+  const base = { duration: DURATION, delay, ease: "power2.out" };
+
+  if (kind === "line") {
+    gsap.to(element, { ...base, scaleX: 1, clearProps: "transform,transformOrigin" });
+  } else if (kind === "photo") {
+    gsap.to(element, { ...base, clipPath: "inset(0% 0% 0% 0%)", clearProps: "clipPath" });
+  } else if (kind === "fade") {
+    gsap.to(element, { ...base, opacity: 1, clearProps: "opacity" });
+  } else {
+    gsap.to(element, { ...base, opacity: 1, y: 0, clearProps: "opacity,transform" });
+    const cover = kind === "card" && element.querySelector("img");
+    if (cover) {
+      gsap.fromTo(
+        cover,
+        { clipPath: "inset(0% 0% 100% 0%)" },
+        { ...base, clipPath: "inset(0% 0% 0% 0%)", clearProps: "clipPath" },
+      );
+    }
+  }
+}
+
+function setup(pathname: string, animate: (element: HTMLElement, delay: number) => void) {
+  // Сховані сторінки, які Next.js тримає в пам'яті, не мають розмірів: їх пропускаємо.
+  const visible = <T extends Element>(selector: string) =>
+    gsap.utils.toArray<T>(selector).filter((element) => element.getClientRects().length > 0);
+
+  const pending: HTMLElement[] = [];
+  visible<HTMLElement>("[data-reveal]").forEach((element, index) => {
+    // Футер спільний для всіх сторінок, але проявляється на кожній: пам’ятаємо його за адресою, а не за елементом.
+    const shared = element.closest("footer") !== null;
+    const key = `${pathname}#${shared ? "footer" : index}`;
+    // Вкладене в уже рухомий блок окремо не анімуємо (крім ліній).
+    if (kindOf(element) !== "line" && element.parentElement?.closest('[data-reveal="rise"]')) return;
+    // Видиме зараз або вже прокручене лишається як є.
+    if ((!shared && shownElements.has(element)) || shownKeys.has(key) || element.getBoundingClientRect().top < window.innerHeight) {
+      shownElements.add(element);
+      shownKeys.add(key);
+      return;
+    }
+    element.dataset.revealKey = key;
+    gsap.set(element, hidden[kindOf(element)]);
+    pending.push(element);
+
+    // Обкладинка картки трохи рухається в межах свого поля.
+    const cover = kindOf(element) === "card" && element.querySelector("img");
+    if (cover) {
+      gsap.fromTo(
+        cover,
+        { yPercent: -4, scale: 1.1 },
+        { yPercent: 4, scale: 1.1, ease: "none", scrollTrigger: { trigger: element, scrub: true } },
+      );
+    }
+  });
+
+  if (pending.length) {
+    ScrollTrigger.batch(pending, {
+      // clamp: елементи в самому низу сторінки теж дочекаються своєї появи.
+      start: "clamp(top 90%)",
+      once: true,
+      onEnter: (batch) =>
+        (batch as HTMLElement[]).forEach((element, index) => {
+          shownElements.add(element);
+          shownKeys.add(element.dataset.revealKey!);
+          // Ті, що ввійшли разом, виходять по черзі.
+          animate(element, Math.min(index * 0.12, 0.6));
+        }),
+    });
+  }
+
+  visible<HTMLElement>("[data-parallax]").forEach((element) => {
+    gsap.fromTo(
+      element,
+      { y: 0 },
+      {
+        y: -24,
+        ease: "none",
+        scrollTrigger: { trigger: element, start: "clamp(top bottom)", end: "bottom top", scrub: true },
+      },
+    );
+  });
+}
+
+export function ScrollReveals() {
+  const pathname = usePathname();
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", (context) => {
+        // Саме context із matchMedia: contextSafe від useGSAP тут замикав би контексти один в один.
+        const animate = (element: HTMLElement, delay: number) => context.add(() => play(element, delay));
+        // Кадр пізніше: PageIntro вже віддав нам те, що нижче першого екрана.
+        const frame = requestAnimationFrame(() => context.add(() => setup(pathname, animate)));
+
+        // Висота сторінки міняється (відповідь в акордеоні, картинки): перераховуємо позиції.
+        let timer = 0;
+        const observer = new ResizeObserver(() => {
+          clearTimeout(timer);
+          timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+        });
+        observer.observe(document.body);
+
+        return () => {
+          cancelAnimationFrame(frame);
+          clearTimeout(timer);
+          observer.disconnect();
+        };
+      });
+    },
+    { dependencies: [pathname], revertOnUpdate: true },
+  );
+
+  return null;
+}

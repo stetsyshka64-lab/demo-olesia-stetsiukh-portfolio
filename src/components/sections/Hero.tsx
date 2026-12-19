@@ -172,7 +172,7 @@ export function Hero() {
                       aria-hidden="true"
                       className="absolute top-2/21 left-2/7 hidden w-29/40 max-w-none 2xl:block"
                     />
-                    <div className="relative ml-auto aspect-portrait w-4/7 overflow-hidden md:left-4/27 md:ml-0 md:w-7/9 lg:left-6/35 lg:w-31/42 xl:left-0 xl:w-19/21 wide:w-3/4 2xl:w-19/28">
+                    <div data-parallax className="relative ml-auto aspect-portrait w-4/7 overflow-hidden md:left-4/27 md:ml-0 md:w-7/9 lg:left-6/35 lg:w-31/42 xl:left-0 xl:w-19/21 wide:w-3/4 2xl:w-19/28">
                       <Image
                         src={portrait}
                         alt="Портрет Олесі Стецюх з квітковим татуюванням"
