@@ -7,15 +7,17 @@ type WorkGridProps = {
   titleAs?: "h2" | "h3";
   /** Перший ряд карток на першому екрані: обкладинки завантажити одразу. */
   eagerFirst?: boolean;
+  /** Картки по черзі з'являються разом зі сторінкою (PageIntro). */
+  intro?: boolean;
 };
 
 /** Сітка карток кейсів: 1 колонка на телефоні, 3 від 768 px. */
-export function WorkGrid({ works, titleAs = "h3", eagerFirst = false }: WorkGridProps) {
+export function WorkGrid({ works, titleAs = "h3", eagerFirst = false, intro = false }: WorkGridProps) {
   return (
     <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
       {works.map((work, index) => (
         // grid: картка тягнеться на висоту ряду й росте при hover в обидва боки.
-        <li key={work.slug} className="grid min-w-0">
+        <li key={work.slug} data-intro={intro ? "rise" : undefined} className="grid min-w-0">
           <WorkCard
             href={`/work/${work.slug}`}
             title={work.title}

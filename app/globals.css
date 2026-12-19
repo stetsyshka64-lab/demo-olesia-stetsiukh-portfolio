@@ -148,14 +148,14 @@
 }
 
 /*
-  Поява першого екрана (src/animations/HeroIntro.tsx). Елементи сховані ще в першому кадрі,
+  Поява першого екрана (src/animations/PageIntro.tsx). Елементи сховані ще в першому кадрі,
   щоб не блимати до старту GSAP. Без JavaScript і з вимкненим рухом нічого не ховаємо.
   Якщо скрипт не запустився, за 4 с елементи з'являються самі.
-  Шапка ховається лише на сторінці з героєм і поки її поява не відбулася.
+  Шапка ховається лише на сторінці з появою і поки її поява не відбулася.
 */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  #hero [data-intro],
-  :root:not([data-intro-header]):has(#hero) #header {
+  [data-intro-page] [data-intro],
+  :root:not([data-intro-header]):has([data-intro-page]) #header {
     opacity: 0;
     animation: intro-failsafe 0s 4s forwards;
   }

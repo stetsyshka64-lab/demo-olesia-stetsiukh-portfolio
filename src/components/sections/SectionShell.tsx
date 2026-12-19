@@ -13,6 +13,8 @@ type SectionShellProps = {
   className?: string;
   /** Класи розміру заголовка. */
   titleClassName?: string;
+  /** Заголовок бере участь у появі сторінки (PageIntro). */
+  titleIntro?: "rise";
   /** Класи відстані зверху. */
   spacingClassName?: string;
   /** Декор позаду вмісту: позиціонується від самої секції. */
@@ -34,12 +36,13 @@ export function SectionShell({
   className = "",
   titleClassName = "text-heading",
   spacingClassName = "pt-section",
+  titleIntro,
   decor,
   children,
 }: SectionShellProps) {
   const titleId = `${id}-title`;
   const heading = (
-    <Title id={titleId} className={`text-center md:text-left ${titleClassName}`}>
+    <Title id={titleId} data-intro={titleIntro} className={`text-center md:text-left ${titleClassName}`}>
       {title}
     </Title>
   );

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/Button";
-import { HeroIntro } from "@/src/animations/HeroIntro";
+import { PageIntro } from "@/src/animations/PageIntro";
 import circle from "@/assets/hero-circle-soft.svg";
 import circleMobile from "@/assets/hero-circle-soft-mobile.svg";
 import circleTablet from "@/assets/hero-circle-soft-tablet.svg";
@@ -43,7 +43,7 @@ export function Hero() {
   return (
     // Обгортка без position: декор і соцмережі рахують позиції від обгортки сторінки.
     // data-intro позначає появу при відкритті: "rise" — по черзі згори вниз, "fade" — проявляється.
-    <HeroIntro id="hero">
+    <PageIntro id="hero">
       {/*
         Декор: великі рожеві кола. Шар повторює пропорції кадрів макета
         (375×1180, 768×1080, 1024×1080, 1300×1080, 1440×1080, 1920×1080),
@@ -253,6 +253,6 @@ export function Hero() {
           itemClassName="xl:py-3"
         />
       </div>
-    </HeroIntro>
+    </PageIntro>
   );
 }
