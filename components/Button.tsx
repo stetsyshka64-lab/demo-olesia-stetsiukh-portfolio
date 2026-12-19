@@ -32,7 +32,8 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
 
 const base =
   "inline-flex items-center justify-center gap-3 border text-button rounded-control " +
-  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
+  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink " +
+  "motion-safe:transition motion-safe:duration-200 motion-safe:ease-out";
 
 const sizes = {
   md: "px-6 py-3",
@@ -63,9 +64,15 @@ function ArrowIcon() {
 }
 
 const enabled = {
-  primary: "border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink",
-  secondary: "border-line bg-canvas text-ink hover:bg-line-subtle",
-  tinted: "border-line bg-surface text-ink hover:bg-line-subtle",
+  primary:
+    "border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink " +
+    "active:border-accent active:bg-accent motion-safe:active:scale-95",
+  secondary:
+    "border-line bg-canvas text-ink hover:bg-line-subtle " +
+    "active:border-ink active:bg-surface motion-safe:active:scale-95",
+  tinted:
+    "border-line bg-surface text-ink hover:bg-line-subtle " +
+    "active:border-ink active:bg-canvas motion-safe:active:scale-95",
 };
 
 const inactive = {

@@ -24,13 +24,14 @@ export type FormFieldProps = OwnProps & ControlProps;
 
 const base =
   "w-full border bg-canvas px-4 py-3 text-body text-ink rounded-control " +
-  "placeholder:text-ink-muted outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink";
+  "placeholder:text-ink-muted outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink " +
+  "motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-out";
 
 // На сенсорному екрані ручку розтягування легко зачепити під час прокрутки: вимикаємо її.
 const touchFixed = "pointer-coarse:resize-none";
 
-const normal ="border-ink-muted hover:border-ink";
-const invalid = "border-danger hover:border-danger";
+const normal = "border-ink-muted hover:border-ink focus-visible:border-ink active:bg-surface";
+const invalid = "border-danger hover:border-danger active:bg-surface";
 const inactive = "border-line-subtle bg-surface text-ink-muted cursor-not-allowed";
 
 /**
