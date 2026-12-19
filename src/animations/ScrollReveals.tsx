@@ -17,6 +17,9 @@ import { gsap, ScrollTrigger, useGSAP } from "./gsap";
 */
 
 const DURATION = 0.7;
+// Паузи між елементами, що ввійшли в екран разом. Картки кейсів — одна за одною з помітною паузою.
+const STEP = 0.12;
+const CARD_STEP = 0.25;
 
 // Що вже з'явилося: повторно не анімуємо ні після скролу, ні після повернення на сторінку.
 const shownElements = new WeakSet<Element>();
@@ -90,18 +93,25 @@ function setup(pathname: string, animate: (element: HTMLElement, delay: number) 
     }
   });
 
-  if (pending.length) {
-    ScrollTrigger.batch(pending, {
+  // Картки кейсів мають власну чергу, щоб елементи над ними не зсували й не зрівнювали їхні паузи.
+  const cards = pending.filter((element) => kindOf(element) === "card");
+  const rest = pending.filter((element) => kindOf(element) !== "card");
+  for (const [group, step] of [[cards, CARD_STEP], [rest, STEP]] as const) {
+    if (!group.length) continue;
+    ScrollTrigger.batch(group, {
       // clamp: елементи в самому низу сторінки теж дочекаються своєї появи.
       start: "clamp(top 90%)",
       once: true,
-      onEnter: (batch) =>
-        (batch as HTMLElement[]).forEach((element, index) => {
+      onEnter: (batch) => {
+        // Ті, що ввійшли разом, виходять по черзі. Прокручені повз не займають місця в черзі.
+        let queued = 0;
+        (batch as HTMLElement[]).forEach((element) => {
           shownElements.add(element);
           shownKeys.add(element.dataset.revealKey!);
-          // Ті, що ввійшли разом, виходять по черзі.
-          animate(element, Math.min(index * 0.12, 0.6));
-        }),
+          const passed = element.getBoundingClientRect().bottom < 0;
+          animate(element, passed ? 0 : Math.min(queued++ * step, 0.75));
+        });
+      },
     });
   }
 
