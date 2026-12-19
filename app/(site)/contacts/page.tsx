@@ -1,6 +1,7 @@
 import { ContactsFaq } from "@/src/components/sections/ContactsFaq";
 import { ContactsNextSteps } from "@/src/components/sections/ContactsNextSteps";
 import { ContactsPageSection } from "@/src/components/sections/ContactsPageSection";
+import { PageIntro } from "@/src/animations/PageIntro";
 import { pageMetadata } from "@/src/content/seo";
 
 export const metadata = pageMetadata({
@@ -11,7 +12,10 @@ export const metadata = pageMetadata({
 export default function ContactsPage() {
   return (
     <main>
-      <ContactsPageSection />
+      {/* Заголовок і два ряди карток по черзі з тим самим темпом, що тексти на головній. */}
+      <PageIntro step={0.2}>
+        <ContactsPageSection />
+      </PageIntro>
       <ContactsNextSteps />
       <ContactsFaq />
     </main>

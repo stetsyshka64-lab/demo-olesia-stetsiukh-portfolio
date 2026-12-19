@@ -15,9 +15,11 @@ function openedHere() {
 
 /**
  * Поява першого екрана сторінки. data-intro="rise" — по черзі в порядку розмітки,
- * data-intro="lines" — так само, як "rise", але кожен рядок тексту окремо, data-intro="fade" і шапка — проявляються. Разом до 1,5 с. Початковий прихований стан задає app/globals.css.
+ * data-intro="lines" — так само, як "rise", але кожен рядок тексту окремо, data-intro="fade" і шапка — проявляються.
+ * Сусідні "rise" з однаковим data-intro-step з'являються разом.
+ * step — пауза між кроками в секундах; без неї старти рівномірно розкладені на 0,8 с. Разом до 1,5 с. Початковий прихований стан задає app/globals.css.
  */
-export function PageIntro({ id, children }: { id?: string; children: ReactNode }) {
+export function PageIntro({ id, step, children }: { id?: string; step?: number; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -50,6 +52,7 @@ export function PageIntro({ id, children }: { id?: string; children: ReactNode }
             gsap.set(split.lines, { opacity: 0 });
           }
 
+          const rise: Element[] = split ? split.lines : q('[data-intro="rise"]');
           const timeline = gsap.timeline({
             onComplete: () => {
               // Повертаємо суцільний текст, щоб він переносився при зміні ширини.
@@ -57,11 +60,19 @@ export function PageIntro({ id, children }: { id?: string; children: ReactNode }
               if (animateHeader) settleHeader();
             },
           });
-          // Старти рівномірно за 0,8 с, скільки б не було елементів: останній закінчує на 0,8 + 0,6 = 1,4 с.
+          // Номер кроку кожного елемента: сусіди з тим самим data-intro-step ділять один крок.
+          let last = 0;
+          const steps = rise.map((element, index) => {
+            const key = element.getAttribute("data-intro-step");
+            const joined = index > 0 && key !== null && key === rise[index - 1].getAttribute("data-intro-step");
+            return index === 0 || joined ? last : ++last;
+          });
+          // Без step останній крок стартує на 0,8 с і закінчує на 1,4 с.
+          const pause = step ?? 0.8 / Math.max(1, last);
           timeline.fromTo(
-            split ? split.lines : q('[data-intro="rise"]'),
+            rise,
             { opacity: 0, y: -16 },
-            { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: { amount: 0.8 }, clearProps: "transform" },
+            { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: (index: number) => steps[index] * pause, clearProps: "transform" },
             0,
           );
           // Решта проявляється разом і теж закінчує на 1,4 с.

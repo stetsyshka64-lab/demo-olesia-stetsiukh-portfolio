@@ -30,6 +30,7 @@ export function ContactsPageSection() {
       id="contacts"
       title="Контакти"
       titleAs="h1"
+      titleIntro="rise"
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
       spacingClassName="pt-2 md:pt-4"
       decor={<ContactsCircle className="left-1/2 -translate-y-1/4" />}
@@ -38,7 +39,7 @@ export function ContactsPageSection() {
         <div className="min-w-0">
           {/* h-full і auto-rows-fr: листки ділять між собою всю висоту колонки з формою. */}
           <ul className="group/cards grid grid-cols-2 gap-4 lg:h-full lg:auto-rows-fr">
-            {channels.map(({ label, href, text, short }) => {
+            {channels.map(({ label, href, text, short }, index) => {
               // Пошта відкриває поштову програму, решта — нову вкладку.
               const external = !href.startsWith("mailto:");
 
@@ -47,41 +48,44 @@ export function ContactsPageSection() {
                   key={label}
                   className="relative min-w-0 motion-safe:transition motion-safe:group-has-hover/cards:scale-85 motion-safe:group-has-focus-visible/cards:scale-85 motion-safe:hover:z-10 motion-safe:hover:scale-108! motion-safe:hover:-rotate-2 motion-safe:has-focus-visible:z-10 motion-safe:has-focus-visible:scale-108!"
                 >
-                  {/* Уся картка — посилання. */}
-                  <a
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="group relative flex h-full min-h-44 flex-col md:min-h-36 items-center justify-center gap-3 py-8 pr-2 pl-6 text-center md:pr-4 md:pl-8 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
-                  >
-                    <NotebookSheet />
-                    {/* На телефоні назву пошти опущено, щоб її не накривала кнопка копіювання. */}
-                    <span
-                      className={`relative text-lead-mobile group-hover:text-accent md:text-heading ${external ? "" : "max-md:mt-6"}`}
+                  {/* Поява по рядах (по дві картки). На обгортці, бо в li власні переходи hover. */}
+                  <div data-intro="rise" data-intro-step={`row-${Math.floor(index / 2)}`} className="h-full">
+                    {/* Уся картка — посилання. */}
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="group relative flex h-full min-h-44 flex-col md:min-h-36 items-center justify-center gap-3 py-8 pr-2 pl-6 text-center md:pr-4 md:pl-8 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
                     >
-                      {label}
-                    </span>
-                    <span
-                      className={`relative max-w-full text-caption text-ink-muted wrap-anywhere ${external ? "hidden md:block" : ""}`}
-                    >
-                      {/* Переносимо адресу після @, / і дефіса, а не посеред слова. */}
-                      {text.split(/(?<=[@/-])/).map((part) => (
-                        <Fragment key={part}>
-                          {part}
-                          <wbr />
-                        </Fragment>
-                      ))}
-                    </span>
-                    <span className="relative text-caption underline group-hover:text-accent">{short}</span>
-                  </a>
-                  {!external && <CopyEmailButton email={text} />}
+                      <NotebookSheet />
+                      {/* На телефоні назву пошти опущено, щоб її не накривала кнопка копіювання. */}
+                      <span
+                        className={`relative text-lead-mobile group-hover:text-accent md:text-heading ${external ? "" : "max-md:mt-6"}`}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        className={`relative max-w-full text-caption text-ink-muted wrap-anywhere ${external ? "hidden md:block" : ""}`}
+                      >
+                        {/* Переносимо адресу після @, / і дефіса, а не посеред слова. */}
+                        {text.split(/(?<=[@/-])/).map((part) => (
+                          <Fragment key={part}>
+                            {part}
+                            <wbr />
+                          </Fragment>
+                        ))}
+                      </span>
+                      <span className="relative text-caption underline group-hover:text-accent">{short}</span>
+                    </a>
+                    {!external && <CopyEmailButton email={text} />}
+                  </div>
                 </li>
               );
             })}
           </ul>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-8">
+        <div data-intro="fade" className="flex min-w-0 flex-col gap-8">
           <p className="text-center text-body md:text-left">{invitation}</p>
           {/* Строк відповіді вже названо в запрошенні, тому під кнопкою його не повторюємо. */}
           <ContactForm focusOnSuccess showNote={false} />
