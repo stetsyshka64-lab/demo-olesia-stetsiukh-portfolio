@@ -3,7 +3,7 @@ import circle from "@/assets/hero-circle-soft.svg";
 import circleCanvas from "@/assets/hero-circle-soft-canvas.svg";
 
 // Обидві копії кола стоять однаково відносно рамки розміром зі стрічку, тому збігаються точно.
-const position = "absolute top-0 -left-1/3 w-full max-w-lg -translate-y-3/4 md:-left-1/4 md:w-3/4 md:max-w-3xl";
+const position = "absolute top-0 -left-1/3 w-full max-w-lg -translate-y-3/4 md:left-0 md:-translate-x-1/3 md:w-3/4 md:max-w-5xl";
 
 /**
  * Стрічка під кроками співпраці разом із рожевим колом за нею.

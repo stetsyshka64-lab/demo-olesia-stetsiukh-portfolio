@@ -20,7 +20,7 @@ export function ContactsNextSteps() {
     <SectionShell
       id="next-steps"
       title="Після того, як прийде ваш лист"
-      decor={<ContactsCircle className="-left-1/3 md:-left-1/4" />}
+      decor={<ContactsCircle className="-left-1/3 md:left-0 md:-translate-x-1/3" />}
       titleClassName="text-title-mobile md:text-title-tablet lg:text-title"
     >
       <div className="pt-8">

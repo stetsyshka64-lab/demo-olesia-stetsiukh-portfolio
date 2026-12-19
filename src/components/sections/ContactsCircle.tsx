@@ -10,7 +10,7 @@ export function ContactsCircle({ className }: { className: string }) {
     <Image
       src={softCircle}
       alt=""
-      className={`absolute top-0 w-full max-w-lg md:w-3/4 md:max-w-3xl ${className}`}
+      className={`absolute top-0 w-full max-w-lg md:w-3/4 md:max-w-5xl ${className}`}
     />
   );
 }
