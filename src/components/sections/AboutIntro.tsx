@@ -17,13 +17,13 @@ export function AboutIntro() {
       <div className="lg:px-8">
         <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-6 text-center md:grid-cols-2 md:gap-x-8 md:text-left">
           <div className="flex flex-col gap-4 md:self-end">
-            <p className="text-caption uppercase md:text-body">UI/UX-дизайнерка · Figma</p>
-            <h1 id="intro-title" className="text-title-mobile md:text-title-tablet lg:text-title">
+            <p data-intro="lines" className="text-caption uppercase md:text-body">UI/UX-дизайнерка · Figma</p>
+            <h1 id="intro-title" data-intro="lines" className="text-title-mobile md:text-title-tablet lg:text-title">
               Олеся Стецюх
             </h1>
           </div>
           {/* На телефоні поля навколо фото по 32 px; від 768 px ширину задає сама рамка */}
-          <div className="px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center md:px-0 md:pt-4">
+          <div data-intro="fade" className="px-8 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center md:px-0 md:pt-4">
             {/* Полароїдна рамка з широким нижнім полем; трохи нахилена (разовий декор) */}
             {/* Стоїть по центру: від 496 (narrow) до 767 px на 15% вужча, від 768 px 6/7 колонки, але не ширше за 57.8% висоти екрана */}
             <div className="rotate-2 rounded-control border border-line-subtle bg-canvas px-4 pt-4 pb-2 drop-shadow-lg drop-shadow-ink/20 narrow:max-md:mx-auto narrow:max-md:w-17/20 md:mx-auto md:w-6/7 md:max-w-portrait">
@@ -53,11 +53,11 @@ export function AboutIntro() {
             </div>
           </div>
           <div className="flex flex-col gap-4 text-body md:self-start">
-            <p>
+            <p data-intro="lines">
               Я допоможу стартапам і малому бізнесу без власного дизайнера пройти шлях від ідеї до готових екранів
               сайту чи застосунку у Figma — разом, крок за кроком.
             </p>
-            <p>
+            <p data-intro="lines">
               Мій принцип у роботі: не ускладнювати, а робити просто й зрозуміло. Тому починаю з аналізу конкурентів і
               приділяю йому особливу увагу: так видно, які рішення вже працюють і що варто зробити краще саме для вас.
             </p>
