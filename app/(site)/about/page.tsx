@@ -3,6 +3,7 @@ import { AboutCollaboration } from "@/src/components/sections/AboutCollaboration
 import { AboutCta } from "@/src/components/sections/AboutCta";
 import { AboutExperience } from "@/src/components/sections/AboutExperience";
 import { AboutIntro } from "@/src/components/sections/AboutIntro";
+import { AboutSkills } from "@/src/components/sections/AboutSkills";
 import { PageIntro } from "@/src/animations/PageIntro";
 import { pageMetadata } from "@/src/content/seo";
 
@@ -19,6 +20,7 @@ export default function AboutPage() {
           <AboutIntro />
         </PageIntro>
         <AboutExperience />
+        <AboutSkills />
         <AboutCollaboration />
         <AboutCta />
       </main>
