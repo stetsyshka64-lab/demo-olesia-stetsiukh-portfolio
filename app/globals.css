@@ -152,12 +152,14 @@
   Поява першого екрана (src/animations/PageIntro.tsx). Елементи сховані ще в першому кадрі,
   щоб не блимати до старту GSAP. Без JavaScript і з вимкненим рухом нічого не ховаємо.
   Якщо скрипт не запустився, за 4 с елементи з'являються самі.
+  Прозорість 0.01, а не 0: повністю прозоре Chrome не рахує для LCP, і PageSpeed видає NO_LCP.
+  Те саме значення — HIDDEN у PageIntro.tsx.
   Шапка ховається лише на сторінці з появою і поки її поява не відбулася.
 */
 @media (scripting: enabled) {
   [data-intro-page] [data-intro],
   :root:not([data-intro-header]):has([data-intro-page]) #header {
-    opacity: 0;
+    opacity: 0.01;
     animation: intro-failsafe 0s 4s forwards;
   }
 }

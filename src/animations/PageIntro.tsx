@@ -6,6 +6,9 @@ import { MOTION } from "./motion";
 
 // Чи вже вирішена доля шапки після завантаження документа.
 let headerSettled = false;
+// Початкова прозорість: на око нічого не видно, але Chrome враховує елемент для LCP.
+// Те саме значення — у app/globals.css.
+const HIDDEN = 0.01;
 // Сторінки, де поява вже відбулася: після повернення все видно одразу.
 const played = new Set<string>();
 
@@ -67,7 +70,7 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
             gsap.set(blocks, { opacity: 1 });
             split = new SplitText(blocks, { type: "lines" });
             // Ховаємо всі рядки одразу, не чекаючи першого кадру анімації.
-            gsap.set(split.lines, { opacity: 0 });
+            gsap.set(split.lines, { opacity: HIDDEN });
           }
 
           const rise: Element[] = split ? split.lines : q('[data-intro="rise"]');
@@ -90,12 +93,12 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
           const pause = step ?? 0.8 / Math.max(1, last);
           if (rise.length) timeline.fromTo(
             rise,
-            { opacity: 0, y: still ? 0 : -16 },
+            { opacity: HIDDEN, y: still ? 0 : -16 },
             { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: (index: number) => steps[index] * pause, clearProps: "transform" },
             0,
           );
           // Решта проявляється разом і теж закінчує на 1,4 с.
-          if (fade.length) timeline.fromTo(fade, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.inOut" }, 0.4);
+          if (fade.length) timeline.fromTo(fade, { opacity: HIDDEN }, { opacity: 1, duration: 1, ease: "power1.inOut" }, 0.4);
         };
 
         if (!blocks.length) {
