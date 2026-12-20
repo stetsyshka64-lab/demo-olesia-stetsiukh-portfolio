@@ -11,10 +11,10 @@ type WorkGridProps = {
   intro?: boolean;
 };
 
-/** Сітка карток кейсів: 1 колонка на телефоні, 3 від 768 px. */
+/** Сітка карток кейсів: 1 колонка на телефоні, 2 від 768 px, 3 від 1024 px. */
 export function WorkGrid({ works, titleAs = "h3", eagerFirst = false, intro = false }: WorkGridProps) {
   return (
-    <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {works.map((work, index) => (
         // grid: картка тягнеться на висоту ряду й росте при hover в обидва боки.
         <li key={work.slug} data-intro={intro ? "rise" : undefined} data-reveal={intro ? undefined : "card"} className="grid min-w-0">

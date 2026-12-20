@@ -69,7 +69,7 @@ export function WorkCard({
             alt={coverAlt}
             loading={coverLoading}
             unoptimized={coverUnoptimized}
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="absolute inset-0 size-full object-cover"
           />
         )}
