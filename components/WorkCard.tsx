@@ -53,11 +53,11 @@ export function WorkCard({
       className={
         "group flex flex-col overflow-hidden border border-line-subtle bg-canvas text-ink rounded-control " +
         "relative outline-offset-2 hover:border-ink-muted hover:bg-surface " +
-        "hover:z-10 hover:-mx-2 hover:-mt-3 hover:-mb-2 " +
+        "hover:z-10 motion-safe:hover:-mx-2 motion-safe:hover:-mt-3 motion-safe:hover:-mb-2 " +
         "focus-visible:border-ink-muted focus-visible:bg-surface " +
         "active:border-ink motion-safe:active:scale-98 " +
-        "focus-visible:z-10 focus-visible:-mx-2 focus-visible:-mt-3 focus-visible:-mb-2 " +
-        "motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out " +
+        "focus-visible:z-10 motion-safe:focus-visible:-mx-2 motion-safe:focus-visible:-mt-3 motion-safe:focus-visible:-mb-2 " +
+        "transition-colors motion-safe:transition-all duration-200 ease-out " +
         "focus-visible:outline-2 focus-visible:outline-ink"
       }
     >
@@ -78,12 +78,12 @@ export function WorkCard({
           не змінюється і текст не переноситься. 12 px зверху компенсують ріст обкладинки 4:3. */}
       <div
         className={
-          "flex flex-col gap-3 p-6 md:p-4 lg:p-6 motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out " +
-          "group-hover:px-8 group-hover:pb-8 md:group-hover:px-6 md:group-hover:pb-6 " +
-          "lg:group-hover:px-8 lg:group-hover:pb-8 " +
-          "group-focus-visible:px-8 group-focus-visible:pb-8 " +
-          "md:group-focus-visible:px-6 md:group-focus-visible:pb-6 " +
-          "lg:group-focus-visible:px-8 lg:group-focus-visible:pb-8"
+          "flex flex-col gap-3 p-6 md:p-4 lg:p-6 motion-safe:transition-all duration-200 ease-out " +
+          "motion-safe:group-hover:px-8 motion-safe:group-hover:pb-8 md:motion-safe:group-hover:px-6 md:motion-safe:group-hover:pb-6 " +
+          "lg:motion-safe:group-hover:px-8 lg:motion-safe:group-hover:pb-8 " +
+          "motion-safe:group-focus-visible:px-8 motion-safe:group-focus-visible:pb-8 " +
+          "md:motion-safe:group-focus-visible:px-6 md:motion-safe:group-focus-visible:pb-6 " +
+          "lg:motion-safe:group-focus-visible:px-8 lg:motion-safe:group-focus-visible:pb-8"
         }
       >
         <Title className="text-heading break-words hyphens-auto">{title}</Title>

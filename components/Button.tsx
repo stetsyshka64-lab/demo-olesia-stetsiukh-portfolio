@@ -33,7 +33,7 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
 const base =
   "inline-flex items-center justify-center gap-3 border text-button rounded-control " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink " +
-  "motion-safe:transition motion-safe:duration-200 motion-safe:ease-out";
+  "transition duration-200 ease-out";
 
 const sizes = {
   md: "px-6 py-3",

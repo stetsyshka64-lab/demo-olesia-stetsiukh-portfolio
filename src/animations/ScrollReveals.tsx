@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "./gsap";
+import { MOTION } from "./motion";
 
 /*
   Поява при скролі для всіх сторінок. Секція лише позначає елементи:
@@ -12,7 +13,9 @@ import { gsap, ScrollTrigger, useGSAP } from "./gsap";
   data-reveal="fade"  — лише проявляється (футер цілим);
   data-parallax       — трохи рухається за скролом.
 
-  Ховає тільки JavaScript і тільки те, що нижче вікна. Тому без скрипта, з вимкненим рухом
+  Із «зменшенням руху» (still) кожен вид лише проявляється, а паралакса немає.
+
+  Ховає тільки JavaScript і тільки те, що нижче вікна. Тому без скрипта
   і вище поточної прокрутки все видно одразу.
 */
 
@@ -37,8 +40,8 @@ const hidden: Record<Kind, gsap.TweenVars> = {
 
 const kindOf = (element: Element) => element.getAttribute("data-reveal") as Kind;
 
-function play(element: HTMLElement, delay: number) {
-  const kind = kindOf(element);
+function play(element: HTMLElement, delay: number, still: boolean) {
+  const kind = still ? "fade" : kindOf(element);
   const base = { duration: DURATION, delay, ease: "power2.out" };
 
   if (kind === "line") {
@@ -60,7 +63,7 @@ function play(element: HTMLElement, delay: number) {
   }
 }
 
-function setup(pathname: string, animate: (element: HTMLElement, delay: number) => void) {
+function setup(pathname: string, still: boolean, animate: (element: HTMLElement, delay: number) => void) {
   // Сховані сторінки, які Next.js тримає в пам'яті, не мають розмірів: їх пропускаємо.
   const visible = <T extends Element>(selector: string) =>
     gsap.utils.toArray<T>(selector).filter((element) => element.getClientRects().length > 0);
@@ -79,11 +82,11 @@ function setup(pathname: string, animate: (element: HTMLElement, delay: number) 
       return;
     }
     element.dataset.revealKey = key;
-    gsap.set(element, hidden[kindOf(element)]);
+    gsap.set(element, hidden[still ? "fade" : kindOf(element)]);
     pending.push(element);
 
     // Обкладинка картки трохи рухається в межах свого поля.
-    const cover = kindOf(element) === "card" && element.querySelector("img");
+    const cover = !still && kindOf(element) === "card" && element.querySelector("img");
     if (cover) {
       gsap.fromTo(
         cover,
@@ -115,7 +118,7 @@ function setup(pathname: string, animate: (element: HTMLElement, delay: number) 
     });
   }
 
-  visible<HTMLElement>("[data-parallax]").forEach((element) => {
+  (still ? [] : visible<HTMLElement>("[data-parallax]")).forEach((element) => {
     gsap.fromTo(
       element,
       { y: 0 },
@@ -134,11 +137,12 @@ export function ScrollReveals() {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", (context) => {
+      media.add(MOTION, (context) => {
+        const still = Boolean(context.conditions?.reduce);
         // Саме context із matchMedia: contextSafe від useGSAP тут замикав би контексти один в один.
-        const animate = (element: HTMLElement, delay: number) => context.add(() => play(element, delay));
+        const animate = (element: HTMLElement, delay: number) => context.add(() => play(element, delay, still));
         // Кадр пізніше: PageIntro вже віддав нам те, що нижче першого екрана.
-        const frame = requestAnimationFrame(() => context.add(() => setup(pathname, animate)));
+        const frame = requestAnimationFrame(() => context.add(() => setup(pathname, still, animate)));
 
         // Висота сторінки міняється (відповідь в акордеоні, картинки): перераховуємо позиції.
         let timer = 0;

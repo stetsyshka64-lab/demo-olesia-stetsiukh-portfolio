@@ -46,8 +46,9 @@ function render(node: ContentNode, key: number, state: { eagerImage: boolean }):
     // Перша картинка тексту зазвичай видна одразу, решта вантажаться під час прокрутки.
     const loading = state.eagerImage ? "eager" : "lazy";
     state.eagerImage = false;
+    // span, а не div: картинка з редактора стоїть усередині <p>.
     return (
-      <div key={key} data-reveal="photo" data-parallax>
+      <span key={key} className="block" data-reveal="photo" data-parallax>
         <Image
           {...node.image}
           loading={loading}
@@ -56,7 +57,7 @@ function render(node: ContentNode, key: number, state: { eagerImage: boolean }):
           // Справжні width і height з файлу: пропорції зберігаються, вузька картинка не розтягується.
           className="mx-auto h-auto max-w-full rounded-control md:mx-0"
         />
-      </div>
+      </span>
     );
   }
 
@@ -65,13 +66,15 @@ function render(node: ContentNode, key: number, state: { eagerImage: boolean }):
   // Невідомий тег: лишаємо тільки його вміст.
   if (!tag) return children;
 
+  // Абзац із картинкою сам не рухається, щоб картинка могла розкритися.
+  const hasImage = node.children.some((child) => typeof child !== "string" && child.image);
   const { href, title, start, colspan, rowspan } = node.attributes;
   const element = createElement(
     tag.as ?? node.name,
     {
       key,
       className: tag.className,
-      "data-reveal": tag.reveal,
+      "data-reveal": hasImage ? undefined : tag.reveal,
       href,
       title,
       start,

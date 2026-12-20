@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, SplitText, useGSAP } from "./gsap";
+import { MOTION } from "./motion";
 
 // Чи вже вирішена доля шапки після завантаження документа.
 let headerSettled = false;
@@ -19,6 +20,7 @@ function openedHere() {
  * Поява першого екрана сторінки. data-intro="rise" — по черзі в порядку розмітки,
  * data-intro="lines" — так само, як "rise", але кожен рядок тексту окремо, data-intro="fade" і шапка — проявляються.
  * Сусідні "rise" з однаковим data-intro-step з'являються разом.
+ * Із «зменшенням руху» ті самі кроки лише проявляються, без зсуву.
  * step — пауза між кроками в секундах; без неї старти рівномірно розкладені на 0,8 с. Разом до 1,5 с. Початковий прихований стан задає app/globals.css.
  */
 export function PageIntro({ id, step, children }: { id?: string; step?: number; children: ReactNode }) {
@@ -38,7 +40,8 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
       if (!animateHeader) settleHeader();
 
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", (context) => {
+      media.add(MOTION, (context) => {
+        const still = context.conditions?.reduce;
         const q = gsap.utils.selector(root);
         const path = window.location.pathname;
         if (played.has(path)) {
@@ -87,7 +90,7 @@ export function PageIntro({ id, step, children }: { id?: string; step?: number; 
           const pause = step ?? 0.8 / Math.max(1, last);
           if (rise.length) timeline.fromTo(
             rise,
-            { opacity: 0, y: -16 },
+            { opacity: 0, y: still ? 0 : -16 },
             { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: (index: number) => steps[index] * pause, clearProps: "transform" },
             0,
           );

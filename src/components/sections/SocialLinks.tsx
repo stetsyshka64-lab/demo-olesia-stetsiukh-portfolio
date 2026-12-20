@@ -47,7 +47,7 @@ export function SocialLinks({
             aria-label={social.label}
             target="_blank"
             rel="noopener noreferrer"
-            className="block outline-offset-2 motion-safe:transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-2 focus-visible:outline-ink"
+            className="block outline-offset-2 transition motion-safe:hover:scale-110 motion-safe:focus-visible:scale-110 motion-reduce:hover:opacity-80 focus-visible:outline-2 focus-visible:outline-ink"
           >
             <Image src={social.icon} alt="" aria-hidden="true" />
           </a>
